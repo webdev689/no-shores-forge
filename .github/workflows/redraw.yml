@@ -39,7 +39,8 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install Blender's module
-        run: pip install --require-hashes --only-binary=:all: -r tools/sprite-forge/artbirds-requirements.txt
+        run: |
+          pip install --require-hashes --only-binary=:all: -r tools/sprite-forge/artbirds-requirements.txt
       - name: Draw ${{ matrix.name }}
         env:
           BODY: ${{ matrix.body }}
