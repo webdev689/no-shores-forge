@@ -1,0 +1,434 @@
+[
+ {
+  "name": "wardrobe-female-00",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "attack_sword,bowrun,march,over1h,sidepair,walk",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-01",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bowshotwalk,braceshot,over1hwalk,pistolreload,sidepairwalk,walk_bow",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-02",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bowwalk,braceshotwalk,overhaft,pistolreloadwalk,sidestaff,walk_staff",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-03",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bracerun,chop,overhaftwalk,pistolrun,sidestaffwalk,warcry",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-04",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bracewalk,death,overhilt,pistolwalk,thrust1h,warcry_bow",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-05",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "breathe,gunshot,overhiltwalk,play_flute,thrust1hwalk,xbowrun",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-06",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "breathe_bow,gunshotwalk,idle_staff,jump,overpair,play_lute,thrusthaft",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-07",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "cast,overpairwalk,parry,pistolready,pistolshot,play_recorder,thrusthaftwalk",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-08",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "castwalk,overstaff,parry_bow,pistolshotwalk,play_tambourine,thrusthilt,twinguard",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-female-09",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "benchidle,climb,dance,fallen,hurt,overstaffwalk,quaff,roll,thrusthiltwalk",
+  "frames": 3560
+ },
+ {
+  "name": "wardrobe-female-10",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "block,crouch_walk,guard,hurt_bow,juggle,quaffwalk,side1h,slash,thrustpair",
+  "frames": 3560
+ },
+ {
+  "name": "wardrobe-female-11",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bowready,charm,gunready,gunreload,hurt_staff,run,side1hwalk,swing2h,thrustpairwalk",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-female-12",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "braceready,gunreloadwalk,hang,idle,shimmy,sidehaft,smith,thrust,thruststaff",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-female-13",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "crouch_idle,gunrun,horseidle,idle_bow,sidehaftwalk,spell,sweep,thruststaffwalk,twinslash",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-female-14",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "attack_axe,beg,benchdrive,drink,gunwalk,hold,horsegallop,lean_cane,sidehilt,twinmarch",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-female-15",
+  "body": "female",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "attack_staff,bow,carry,gesture,horsewalk,kneel,mantle,pray,sidehiltwalk,vault",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-male-00",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "attack_sword,bowrun,march,over1h,sidepair,walk",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-01",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bowshotwalk,braceshot,over1hwalk,pistolreload,sidepairwalk,walk_bow",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-02",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bowwalk,braceshotwalk,overhaft,pistolreloadwalk,sidestaff,walk_staff",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-03",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bracerun,chop,overhaftwalk,pistolrun,sidestaffwalk,warcry",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-04",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bracewalk,death,overhilt,pistolwalk,thrust1h,warcry_bow",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-05",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "breathe,gunshot,overhiltwalk,play_flute,thrust1hwalk,xbowrun",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-06",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "breathe_bow,gunshotwalk,idle_staff,jump,overpair,play_lute,thrusthaft",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-07",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "cast,overpairwalk,parry,pistolready,pistolshot,play_recorder,thrusthaftwalk",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-08",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "castwalk,overstaff,parry_bow,pistolshotwalk,play_tambourine,thrusthilt,twinguard",
+  "frames": 3600
+ },
+ {
+  "name": "wardrobe-male-09",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "benchidle,climb,dance,fallen,hurt,overstaffwalk,quaff,roll,thrusthiltwalk",
+  "frames": 3560
+ },
+ {
+  "name": "wardrobe-male-10",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "block,crouch_walk,guard,hurt_bow,juggle,quaffwalk,side1h,slash,thrustpair",
+  "frames": 3560
+ },
+ {
+  "name": "wardrobe-male-11",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "bowready,charm,gunready,gunreload,hurt_staff,run,side1hwalk,swing2h,thrustpairwalk",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-male-12",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "braceready,gunreloadwalk,hang,idle,shimmy,sidehaft,smith,thrust,thruststaff",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-male-13",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "crouch_idle,gunrun,horseidle,idle_bow,sidehaftwalk,spell,sweep,thruststaffwalk,twinslash",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-male-14",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "attack_axe,beg,benchdrive,drink,gunwalk,hold,horsegallop,lean_cane,sidehilt,twinmarch",
+  "frames": 3540
+ },
+ {
+  "name": "wardrobe-male-15",
+  "body": "male",
+  "set": "wardrobe",
+  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
+  "anims": "attack_staff,bow,carry,gesture,horsewalk,kneel,mantle,pray,sidehiltwalk,vault",
+  "frames": 3540
+ },
+ {
+  "name": "classic-female-00",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "horsegallop,idle,jump,sidepair,thrust,thrustpairwalk,twinguard",
+  "frames": 3650
+ },
+ {
+  "name": "classic-female-01",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "horsewalk,pistolreload,sidepairwalk,thruststaff,twinslash,xbowrun",
+  "frames": 3600
+ },
+ {
+  "name": "classic-female-02",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "benchidle,bowwalk,death,hurt,idle_bow,overpairwalk,sidestaff,thruststaffwalk",
+  "frames": 3600
+ },
+ {
+  "name": "classic-female-03",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "attack_sword,benchdrive,bowshotwalk,over1h,overstaffwalk,pistolwalk,quaff,thrust1h",
+  "frames": 3650
+ },
+ {
+  "name": "classic-female-04",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "bracerun,braceshot,bracewalk,over1hwalk,quaffwalk,side1h,thrust1hwalk,twinmarch",
+  "frames": 3650
+ },
+ {
+  "name": "classic-female-05",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "braceshotwalk,breathe,cast,overhaft,run,side1hwalk,thrusthaft,walk_bow",
+  "frames": 3650
+ },
+ {
+  "name": "classic-female-06",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "castwalk,chop,crouch_idle,overhaftwalk,shimmy,sidehaft,thrusthaftwalk,warcry",
+  "frames": 3650
+ },
+ {
+  "name": "classic-female-07",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "bowready,climb,fallen,overhilt,pistolshot,sidehaftwalk,spell,thrusthilt",
+  "frames": 3600
+ },
+ {
+  "name": "classic-female-08",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "crouch_walk,hang,overhiltwalk,parry,pistolshotwalk,sidehilt,thrusthiltwalk,vault",
+  "frames": 3600
+ },
+ {
+  "name": "classic-female-09",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "braceready,horseidle,hurt_bow,mantle,overpair,pistolready,sidehiltwalk,swing2h,thrustpair,walk",
+  "frames": 3600
+ },
+ {
+  "name": "classic-female-10",
+  "body": "female",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "attack_axe,bow,bowrun,gunrun,overstaff,pistolreloadwalk,pistolrun,sidestaffwalk",
+  "frames": 3600
+ },
+ {
+  "name": "classic-male-00",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "horsegallop,idle,jump,sidepair,thrust,thrustpairwalk,twinguard",
+  "frames": 3650
+ },
+ {
+  "name": "classic-male-01",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "horsewalk,pistolreload,sidepairwalk,thruststaff,twinslash,xbowrun",
+  "frames": 3600
+ },
+ {
+  "name": "classic-male-02",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "benchidle,bowwalk,death,hurt,idle_bow,overpairwalk,sidestaff,thruststaffwalk",
+  "frames": 3600
+ },
+ {
+  "name": "classic-male-03",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "attack_sword,benchdrive,bowshotwalk,over1h,overstaffwalk,pistolwalk,quaff,thrust1h",
+  "frames": 3650
+ },
+ {
+  "name": "classic-male-04",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "bracerun,braceshot,bracewalk,over1hwalk,quaffwalk,side1h,thrust1hwalk,twinmarch",
+  "frames": 3650
+ },
+ {
+  "name": "classic-male-05",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "braceshotwalk,breathe,cast,overhaft,run,side1hwalk,thrusthaft,walk_bow",
+  "frames": 3650
+ },
+ {
+  "name": "classic-male-06",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "castwalk,chop,crouch_idle,overhaftwalk,shimmy,sidehaft,thrusthaftwalk,warcry",
+  "frames": 3650
+ },
+ {
+  "name": "classic-male-07",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "bowready,climb,fallen,overhilt,pistolshot,sidehaftwalk,spell,thrusthilt",
+  "frames": 3600
+ },
+ {
+  "name": "classic-male-08",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "crouch_walk,hang,overhiltwalk,parry,pistolshotwalk,sidehilt,thrusthiltwalk,vault",
+  "frames": 3600
+ },
+ {
+  "name": "classic-male-09",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "braceready,horseidle,hurt_bow,mantle,overpair,pistolready,sidehiltwalk,swing2h,thrustpair,walk",
+  "frames": 3600
+ },
+ {
+  "name": "classic-male-10",
+  "body": "male",
+  "set": "classic",
+  "layers": "sheath_flail_adamantium,sheath_flail_daedric,sheath_flail_dwarven,sheath_flail_ebony,sheath_flail_elven,sheath_flail_iron,sheath_flail_mithril,sheath_flail_orcish,sheath_flail_silver,sheath_flail_steel,sheath_mace_adamantium,sheath_mace_adamantium_l,sheath_mace_daedric,sheath_mace_daedric_l,sheath_mace_dwarven,sheath_mace_dwarven_l,sheath_mace_ebony,sheath_mace_ebony_l,sheath_mace_elven,sheath_mace_elven_l,sheath_mace_iron,sheath_mace_iron_l,sheath_mace_mithril,sheath_mace_mithril_l,sheath_mace_orcish,sheath_mace_orcish_l,sheath_mace_silver,sheath_mace_silver_l,sheath_mace_steel,sheath_mace_steel_l,sheath_warhammer_adamantium,sheath_warhammer_daedric,sheath_warhammer_dwarven,sheath_warhammer_ebony,sheath_warhammer_elven,sheath_warhammer_iron,sheath_warhammer_mithril,sheath_warhammer_orcish,sheath_warhammer_silver,sheath_warhammer_steel",
+  "anims": "attack_axe,bow,bowrun,gunrun,overstaff,pistolreloadwalk,pistolrun,sidestaffwalk",
+  "frames": 3600
+ }
+]
