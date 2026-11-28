@@ -678,9 +678,9 @@ def set_graded(ly, *args):
 
 def armour_layers(body, classify, materials_=None):
     """Each armour set's layers over `body`: its pieces (`<piece>_<material>`) and its under-suit
-    (`under_<material>`), worn where no clothing covers the body."""
+    (`under_<material>`), worn where no clothing covers the body. Every set by default, the guilds' with the metals'."""
     out = []
-    for m in materials_ or armour.MATERIALS:
+    for m in materials_ or (*armour.MATERIALS, *armour.GUILDS):
         A = Dressed(body)
         mat, skins = armour.dress(A.M, A.skins[0], A.parts, m, woman=body == 'female')
         A.skins += skins
