@@ -1,0 +1,40 @@
+name: stage
+
+# A forge publish staged by the source's session (forge_publish.py add with R2_STAGE), its files on a branch of this
+# repository under stage/, packed into a tar on a release of this repository, where the source's forge-stage.yml
+# fetches it by the tar's address and SHA-256 and uploads it with the source's token. Nothing here holds a key: the
+# run's own token writes this repository's release alone.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'The branch holding the stage under stage/ (stage-<12 hex>)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.branch }}
+          persist-credentials: false
+      - name: Pack the stage onto a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          [[ "$BRANCH" =~ ^stage-[0-9a-f]{12}$ ]] || { echo "::error::a stage's branch is named stage-<12 hex>"; exit 1; }
+          tar -C stage -cf "$RUNNER_TEMP/stage.tar" packs index tables
+          sum=$(sha256sum "$RUNNER_TEMP/stage.tar" | cut -d' ' -f1)
+          tag="forge-stage-${sum:0:12}"
+          mv "$RUNNER_TEMP/stage.tar" "$RUNNER_TEMP/$tag.tar"
+          gh release create "$tag" "$RUNNER_TEMP/$tag.tar" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$tag" --notes "A forge publish staged on $BRANCH, for the source's forge-stage.yml."
+          echo "::notice::https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$tag.tar $sum"
