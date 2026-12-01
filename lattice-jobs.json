@@ -1,34 +1,450 @@
 [
  {
-  "name": "suit-male-whistle",
+  "name": "suit-male-block",
   "tool": "armoury",
   "body": "male",
-  "anims": "whistle",
+  "anims": "block",
   "layers": "",
   "frames": 0
  },
  {
-  "name": "arms-male-whistle",
-  "tool": "arsenal",
-  "body": "male",
-  "anims": "whistle",
-  "layers": "sword_lattice,sword_lattice_short,dagger_lattice,mace_lattice,warhammer_lattice,flail_lattice,axe_lattice,staff_lattice,bow_long_lattice,bow_short_lattice,crossbow_lattice,shield_buckler_lattice,shield_round_lattice,shield_kite_lattice,shield_tower_lattice,sword_lattice_l,sword_lattice_short_l,dagger_lattice_l,mace_lattice_l,sheath_dagger_lattice,scabbard_dagger_lattice,sheath_staff_lattice,sheath_mace_lattice,sheath_mace_lattice_l,sheath_warhammer_lattice,sheath_flail_lattice,sheath_bow_long_lattice,sheath_bow_short_lattice,sheath_dagger_lattice_l,scabbard_dagger_lattice_l,slung_shield_buckler_lattice,slung_shield_round_lattice,slung_shield_kite_lattice,slung_shield_tower_lattice,sheath_crossbow_lattice,sheath_crossbow_lattice_buckler,sheath_crossbow_lattice_round,sheath_crossbow_lattice_kite,sheath_crossbow_lattice_tower",
-  "frames": 0
- },
- {
-  "name": "suit-female-whistle",
+  "name": "suit-male-braceready",
   "tool": "armoury",
-  "body": "female",
-  "anims": "whistle",
+  "body": "male",
+  "anims": "braceready",
   "layers": "",
   "frames": 0
  },
  {
-  "name": "arms-female-whistle",
-  "tool": "arsenal",
+  "name": "suit-male-bracerun",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "bracerun",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-braceshot",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "braceshot",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-braceshotwalk",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "braceshotwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-bracewalk",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "bracewalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-guard",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "guard",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-gunready",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "gunready",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-gunreload",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "gunreload",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-gunreloadwalk",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "gunreloadwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-gunrun",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "gunrun",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-gunshot",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "gunshot",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-gunshotwalk",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "gunshotwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-gunwalk",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "gunwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-march",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "march",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-pistolready",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "pistolready",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-pistolreload",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "pistolreload",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-pistolreloadwalk",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "pistolreloadwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-pistolrun",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "pistolrun",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-pistolshot",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "pistolshot",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-pistolshotwalk",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "pistolshotwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-pistolwalk",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "pistolwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-roll",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "roll",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-slash",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "slash",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-twinguard",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "twinguard",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-twinmarch",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "twinmarch",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-twinslash",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "twinslash",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-male-xbowrun",
+  "tool": "armoury",
+  "body": "male",
+  "anims": "xbowrun",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-block",
+  "tool": "armoury",
   "body": "female",
-  "anims": "whistle",
-  "layers": "sword_lattice,sword_lattice_short,dagger_lattice,mace_lattice,warhammer_lattice,flail_lattice,axe_lattice,staff_lattice,bow_long_lattice,bow_short_lattice,crossbow_lattice,shield_buckler_lattice,shield_round_lattice,shield_kite_lattice,shield_tower_lattice,sword_lattice_l,sword_lattice_short_l,dagger_lattice_l,mace_lattice_l,sheath_dagger_lattice,scabbard_dagger_lattice,sheath_staff_lattice,sheath_mace_lattice,sheath_mace_lattice_l,sheath_warhammer_lattice,sheath_flail_lattice,sheath_bow_long_lattice,sheath_bow_short_lattice,sheath_dagger_lattice_l,scabbard_dagger_lattice_l,slung_shield_buckler_lattice,slung_shield_round_lattice,slung_shield_kite_lattice,slung_shield_tower_lattice,sheath_crossbow_lattice,sheath_crossbow_lattice_buckler,sheath_crossbow_lattice_round,sheath_crossbow_lattice_kite,sheath_crossbow_lattice_tower",
+  "anims": "block",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-braceready",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "braceready",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-bracerun",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "bracerun",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-braceshot",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "braceshot",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-braceshotwalk",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "braceshotwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-bracewalk",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "bracewalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-guard",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "guard",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-gunready",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "gunready",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-gunreload",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "gunreload",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-gunreloadwalk",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "gunreloadwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-gunrun",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "gunrun",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-gunshot",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "gunshot",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-gunshotwalk",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "gunshotwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-gunwalk",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "gunwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-march",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "march",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-pistolready",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "pistolready",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-pistolreload",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "pistolreload",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-pistolreloadwalk",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "pistolreloadwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-pistolrun",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "pistolrun",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-pistolshot",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "pistolshot",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-pistolshotwalk",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "pistolshotwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-pistolwalk",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "pistolwalk",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-roll",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "roll",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-slash",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "slash",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-twinguard",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "twinguard",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-twinmarch",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "twinmarch",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-twinslash",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "twinslash",
+  "layers": "",
+  "frames": 0
+ },
+ {
+  "name": "suit-female-xbowrun",
+  "tool": "armoury",
+  "body": "female",
+  "anims": "xbowrun",
+  "layers": "",
   "frames": 0
  }
 ]
