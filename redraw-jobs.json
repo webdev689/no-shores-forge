@@ -1,258 +1,242 @@
 [
  {
-  "name": "wardrobe-female-00",
-  "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "attack_sword,bowrun,march,over1h,sidepair,walk",
-  "frames": 3600
+  "name": "hair-male-00",
+  "body": "male",
+  "set": "hair",
+  "layers": "hair_tied,hair_tied_cloaked,hair_tied_plated,hair_tied_plated_cloaked,hair_warrior,hair_warrior_cloaked,hair_warrior_plated,hair_warrior_plated_cloaked",
+  "anims": "attack_sword,beg,bowready,bowrun,bracewalk,castwalk,death,gesture,guard,gunreloadwalk,hurt,idle_bow,juggle,march,over1h,overhilt,overstaff,parry,pistolshotwalk,pistolwalk,play_tambourine,pray,shimmy,sidehaft,sidepair,thrust,thrust1h,thrusthilt,thruststaff,walk,warcry_bow",
+  "frames": 5855,
+  "minutes": 88,
+  "strips": 228
  },
  {
-  "name": "wardrobe-female-01",
-  "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bowshotwalk,braceshot,over1hwalk,pistolreload,sidepairwalk,walk_bow",
-  "frames": 3600
+  "name": "hair-male-01",
+  "body": "male",
+  "set": "hair",
+  "layers": "hair_tied,hair_tied_cloaked,hair_tied_plated,hair_tied_plated_cloaked,hair_warrior,hair_warrior_cloaked,hair_warrior_plated,hair_warrior_plated_cloaked",
+  "anims": "benchidle,bowshotwalk,braceready,braceshot,breathe,carry,charm,climb,gunready,gunrun,gunshot,hurt_bow,idle_staff,kneel,over1hwalk,overhiltwalk,overstaffwalk,parry_bow,pistolreload,play_flute,quaff,roll,sidehaftwalk,sidepairwalk,spell,thrust1hwalk,thrusthiltwalk,thruststaffwalk,twinslash,walk_bow,whistle",
+  "frames": 5850,
+  "minutes": 88,
+  "strips": 233
  },
  {
-  "name": "wardrobe-female-02",
-  "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bowwalk,braceshotwalk,overhaft,pistolreloadwalk,sidestaff,walk_staff",
-  "frames": 3600
+  "name": "hair-male-02",
+  "body": "male",
+  "set": "hair",
+  "layers": "hair_tied,hair_tied_cloaked,hair_tied_plated,hair_tied_plated_cloaked,hair_warrior,hair_warrior_cloaked,hair_warrior_plated,hair_warrior_plated_cloaked",
+  "anims": "attack_axe,benchdrive,block,bowwalk,braceshotwalk,breathe_bow,crouch_idle,crouch_walk,drink,gunshotwalk,gunwalk,hang,horsegallop,hurt_staff,lean_cane,overhaft,overpair,pistolready,pistolreloadwalk,play_lute,quaffwalk,side1h,sidehilt,sidestaff,slash,smith,thrusthaft,thrustpair,twinmarch,walk_staff,xbowrun",
+  "frames": 5850,
+  "minutes": 88,
+  "strips": 233
  },
  {
-  "name": "wardrobe-female-03",
-  "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bracerun,chop,overhaftwalk,pistolrun,sidestaffwalk,warcry",
-  "frames": 3600
+  "name": "hair-male-03",
+  "body": "male",
+  "set": "hair",
+  "layers": "hair_tied,hair_tied_cloaked,hair_tied_plated,hair_tied_plated_cloaked,hair_warrior,hair_warrior_cloaked,hair_warrior_plated,hair_warrior_plated_cloaked",
+  "anims": "attack_staff,bow,bracerun,cast,chop,dance,fallen,gunreload,hold,horseidle,horsewalk,idle,jump,mantle,overhaftwalk,overpairwalk,pistolrun,pistolshot,play_recorder,run,side1hwalk,sidehiltwalk,sidestaffwalk,sweep,swing2h,thrusthaftwalk,thrustpairwalk,twinguard,vault,warcry",
+  "frames": 5845,
+  "minutes": 88,
+  "strips": 225
  },
  {
-  "name": "wardrobe-female-04",
+  "name": "hair-female-00",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bracewalk,death,overhilt,pistolwalk,thrust1h,warcry_bow",
-  "frames": 3600
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "beg,benchdrive,bowrun,crouch_walk,horsegallop,over1h,parry_bow,pistolwalk,pray,side1h,thrust1h,twinmarch",
+  "frames": 5870,
+  "minutes": 88,
+  "strips": 214
  },
  {
-  "name": "wardrobe-female-05",
+  "name": "hair-female-01",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "breathe,gunshot,overhiltwalk,play_flute,thrust1hwalk,xbowrun",
-  "frames": 3600
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "bow,bowshotwalk,dance,gunreload,horsewalk,idle,kneel,over1hwalk,play_flute,side1hwalk,thrust1hwalk,vault",
+  "frames": 5845,
+  "minutes": 88,
+  "strips": 214
  },
  {
-  "name": "wardrobe-female-06",
+  "name": "hair-female-02",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "breathe_bow,gunshotwalk,idle_staff,jump,overpair,play_lute,thrusthaft",
-  "frames": 3600
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "attack_axe,bowwalk,gunreloadwalk,gunshotwalk,idle_bow,juggle,lean_cane,overhaft,play_lute,sidehaft,thrusthaft,walk",
+  "frames": 5845,
+  "minutes": 88,
+  "strips": 214
  },
  {
-  "name": "wardrobe-female-07",
+  "name": "hair-female-03",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "cast,overpairwalk,parry,pistolready,pistolshot,play_recorder,thrusthaftwalk",
-  "frames": 3600
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "attack_staff,bracerun,charm,guard,gunrun,idle_staff,overhaftwalk,pistolshot,play_recorder,sidehaftwalk,thrusthaftwalk,walk_bow",
+  "frames": 5840,
+  "minutes": 88,
+  "strips": 227
  },
  {
-  "name": "wardrobe-female-08",
+  "name": "hair-female-04",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "castwalk,overstaff,parry_bow,pistolshotwalk,play_tambourine,thrusthilt,twinguard",
-  "frames": 3600
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "attack_sword,bracewalk,gunready,gunwalk,overhilt,pistolready,pistolshotwalk,play_tambourine,sidehilt,smith,thrusthilt,walk_staff",
+  "frames": 5840,
+  "minutes": 88,
+  "strips": 227
  },
  {
-  "name": "wardrobe-female-09",
+  "name": "hair-female-05",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "benchidle,climb,dance,fallen,hurt,overstaffwalk,quaff,roll,thrusthiltwalk",
-  "frames": 3560
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "braceshot,breathe,hang,mantle,overhiltwalk,quaff,roll,sidehiltwalk,sweep,thrusthiltwalk,twinguard,warcry",
+  "frames": 5840,
+  "minutes": 88,
+  "strips": 227
  },
  {
-  "name": "wardrobe-female-10",
+  "name": "hair-female-06",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "block,crouch_walk,guard,hurt_bow,juggle,quaffwalk,side1h,slash,thrustpair",
-  "frames": 3560
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "benchidle,braceready,braceshotwalk,breathe_bow,carry,horseidle,march,overpair,quaffwalk,sidepair,slash,thrustpair,warcry_bow",
+  "frames": 5835,
+  "minutes": 88,
+  "strips": 247
  },
  {
-  "name": "wardrobe-female-11",
+  "name": "hair-female-07",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bowready,charm,gunready,gunreload,hurt_staff,run,side1hwalk,swing2h,thrustpairwalk",
-  "frames": 3540
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "block,cast,chop,crouch_idle,drink,hurt,overpairwalk,pistolreload,run,sidepairwalk,swing2h,thrustpairwalk,whistle",
+  "frames": 5835,
+  "minutes": 88,
+  "strips": 247
  },
  {
-  "name": "wardrobe-female-12",
+  "name": "hair-female-08",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "braceready,gunreloadwalk,hang,idle,shimmy,sidehaft,smith,thrust,thruststaff",
-  "frames": 3540
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "bowready,castwalk,death,fallen,gesture,hurt_bow,overstaff,pistolreloadwalk,shimmy,sidestaff,thrust,thruststaff,xbowrun",
+  "frames": 5835,
+  "minutes": 88,
+  "strips": 247
  },
  {
-  "name": "wardrobe-female-13",
+  "name": "hair-female-09",
   "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "crouch_idle,gunrun,horseidle,idle_bow,sidehaftwalk,spell,sweep,thruststaffwalk,twinslash",
-  "frames": 3540
- },
- {
-  "name": "wardrobe-female-14",
-  "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "attack_axe,beg,benchdrive,drink,gunwalk,hold,horsegallop,lean_cane,sidehilt,twinmarch",
-  "frames": 3540
- },
- {
-  "name": "wardrobe-female-15",
-  "body": "female",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "attack_staff,bow,carry,gesture,horsewalk,kneel,mantle,pray,sidehiltwalk,vault",
-  "frames": 3540
+  "set": "hair",
+  "layers": "hair_braid,hair_braid_cloaked,hair_braid_plated,hair_braid_plated_cloaked,hair_ponytail,hair_ponytail_cloaked,hair_ponytail_plated,hair_ponytail_plated_cloaked,hair_sidebraid,hair_sidebraid_cloaked,hair_sidebraid_cloaked_l,hair_sidebraid_l,hair_sidebraid_plated,hair_sidebraid_plated_cloaked,hair_sidebraid_plated_cloaked_l,hair_sidebraid_plated_l,hair_tails,hair_tails_cloaked,hair_tails_plated,hair_tails_plated_cloaked",
+  "anims": "climb,gunshot,hold,hurt_staff,jump,overstaffwalk,parry,pistolrun,sidestaffwalk,spell,thruststaffwalk,twinslash",
+  "frames": 5835,
+  "minutes": 88,
+  "strips": 227
  },
  {
   "name": "wardrobe-male-00",
   "body": "male",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "attack_sword,bowrun,march,over1h,sidepair,walk",
-  "frames": 3600
+  "anims": "benchidle,fallen,hurt,idle_staff",
+  "frames": 400,
+  "minutes": 83,
+  "strips": 80
  },
  {
   "name": "wardrobe-male-01",
   "body": "male",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bowshotwalk,braceshot,over1hwalk,pistolreload,sidepairwalk,walk_bow",
-  "frames": 3600
+  "anims": "block,guard,hurt_bow,pistolready",
+  "frames": 400,
+  "minutes": 83,
+  "strips": 80
  },
  {
   "name": "wardrobe-male-02",
   "body": "male",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bowwalk,braceshotwalk,overhaft,pistolreloadwalk,sidestaff,walk_staff",
-  "frames": 3600
+  "anims": "bowready,gunready,hurt_staff,twinguard",
+  "frames": 400,
+  "minutes": 83,
+  "strips": 80
  },
  {
   "name": "wardrobe-male-03",
   "body": "male",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bracerun,chop,overhaftwalk,pistolrun,sidestaffwalk,warcry",
-  "frames": 3600
+  "anims": "beg,braceready,drink,hang,hold,idle,lean_cane",
+  "frames": 340,
+  "minutes": 70,
+  "strips": 68
  },
  {
   "name": "wardrobe-male-04",
   "body": "male",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bracewalk,death,overhilt,pistolwalk,thrust1h,warcry_bow",
-  "frames": 3600
+  "anims": "carry,crouch_idle,gesture,horseidle,idle_bow,kneel,pray",
+  "frames": 340,
+  "minutes": 70,
+  "strips": 68
  },
  {
-  "name": "wardrobe-male-05",
-  "body": "male",
+  "name": "wardrobe-female-00",
+  "body": "female",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "breathe,gunshot,overhiltwalk,play_flute,thrust1hwalk,xbowrun",
-  "frames": 3600
+  "anims": "benchidle,fallen,hurt,idle_staff",
+  "frames": 400,
+  "minutes": 83,
+  "strips": 80
  },
  {
-  "name": "wardrobe-male-06",
-  "body": "male",
+  "name": "wardrobe-female-01",
+  "body": "female",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "breathe_bow,gunshotwalk,idle_staff,jump,overpair,play_lute,thrusthaft",
-  "frames": 3600
+  "anims": "block,guard,hurt_bow,pistolready",
+  "frames": 400,
+  "minutes": 83,
+  "strips": 80
  },
  {
-  "name": "wardrobe-male-07",
-  "body": "male",
+  "name": "wardrobe-female-02",
+  "body": "female",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "cast,overpairwalk,parry,pistolready,pistolshot,play_recorder,thrusthaftwalk",
-  "frames": 3600
+  "anims": "bowready,gunready,hurt_staff,twinguard",
+  "frames": 400,
+  "minutes": 83,
+  "strips": 80
  },
  {
-  "name": "wardrobe-male-08",
-  "body": "male",
+  "name": "wardrobe-female-03",
+  "body": "female",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "castwalk,overstaff,parry_bow,pistolshotwalk,play_tambourine,thrusthilt,twinguard",
-  "frames": 3600
+  "anims": "beg,braceready,drink,hang,hold,idle,lean_cane",
+  "frames": 340,
+  "minutes": 70,
+  "strips": 68
  },
  {
-  "name": "wardrobe-male-09",
-  "body": "male",
+  "name": "wardrobe-female-04",
+  "body": "female",
   "set": "wardrobe",
   "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "benchidle,climb,dance,fallen,hurt,overstaffwalk,quaff,roll,thrusthiltwalk",
-  "frames": 3560
- },
- {
-  "name": "wardrobe-male-10",
-  "body": "male",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "block,crouch_walk,guard,hurt_bow,juggle,quaffwalk,side1h,slash,thrustpair",
-  "frames": 3560
- },
- {
-  "name": "wardrobe-male-11",
-  "body": "male",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "bowready,charm,gunready,gunreload,hurt_staff,run,side1hwalk,swing2h,thrustpairwalk",
-  "frames": 3540
- },
- {
-  "name": "wardrobe-male-12",
-  "body": "male",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "braceready,gunreloadwalk,hang,idle,shimmy,sidehaft,smith,thrust,thruststaff",
-  "frames": 3540
- },
- {
-  "name": "wardrobe-male-13",
-  "body": "male",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "crouch_idle,gunrun,horseidle,idle_bow,sidehaftwalk,spell,sweep,thruststaffwalk,twinslash",
-  "frames": 3540
- },
- {
-  "name": "wardrobe-male-14",
-  "body": "male",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "attack_axe,beg,benchdrive,drink,gunwalk,hold,horsegallop,lean_cane,sidehilt,twinmarch",
-  "frames": 3540
- },
- {
-  "name": "wardrobe-male-15",
-  "body": "male",
-  "set": "wardrobe",
-  "layers": "casual_cloak_drape,casual_cloak_hooded_drape,casual_cloak_hooded_plated,casual_cloak_hooded_plated_skirted,casual_cloak_hooded_skirted,casual_cloak_plated,casual_cloak_plated_skirted,casual_cloak_short_drape,casual_cloak_short_plated,casual_cloak_short_plated_skirted,casual_cloak_short_skirted,casual_cloak_skirted,formal_cloak_drape,formal_cloak_hooded_drape,formal_cloak_hooded_plated,formal_cloak_hooded_plated_skirted,formal_cloak_hooded_skirted,formal_cloak_plated,formal_cloak_plated_skirted,formal_cloak_skirted",
-  "anims": "attack_staff,bow,carry,gesture,horsewalk,kneel,mantle,pray,sidehiltwalk,vault",
-  "frames": 3540
+  "anims": "carry,crouch_idle,gesture,horseidle,idle_bow,kneel,pray",
+  "frames": 340,
+  "minutes": 70,
+  "strips": 68
  }
 ]
