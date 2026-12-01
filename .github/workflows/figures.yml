@@ -1,0 +1,69 @@
+name: figures
+
+# The source's figures render, run here so it costs no Actions minutes: a job a set, body and move of
+# figures-jobs.json (written by the source's `forge_publish.py jobs`), each drawing from an index begun empty into its
+# own folder, exactly as the source's figures workflow draws. Each job's folder is its artifact; the source's session
+# lays them in (`forge_publish.py figures`) and stages the publish. A push of a `figures-*` branch that changes the jobs
+# file asks for a run.
+on:
+  push:
+    branches: ['figures-*']
+    paths: [figures-jobs.json]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.read.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - id: read
+        run: echo "jobs=$(jq -c '[.[] | {name, body, set, anims}]' figures-jobs.json)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.13'
+      - name: Install Blender's module
+        run: |
+          pip install --require-hashes --only-binary=:all: -r tools/sprite-forge/artbirds-requirements.txt
+      - name: Draw ${{ matrix.name }}
+        env:
+          SET: ${{ matrix.set }}
+          BODY: ${{ matrix.body }}
+          ANIMS: ${{ matrix.anims }}
+          OUT: ${{ runner.temp }}/figures/${{ matrix.name }}
+        run: |
+          start=$(date +%s)
+          ln -s . forge   # the Lattice's tools find the forge as ../forge from lattice/; here the forge is this root
+          mkdir -p "$OUT"
+          if [ "$SET" = lattice ]; then
+            python -I lattice/armoury.py --body "$BODY" --anims "$ANIMS" --out "$OUT"
+          else
+            FORGE_LOOKS="$OUT/forgeLooks.json" python -I tools/sprite-forge/layers.py --set "$SET" --body "$BODY" \
+              --anims "$ANIMS" --out "$OUT"
+          fi
+          echo "::notice::${{ matrix.name }} drawn in $(( $(date +%s) - start )) s"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: figures-${{ matrix.name }}
+          path: ${{ runner.temp }}/figures/${{ matrix.name }}
+          if-no-files-found: warn
+          retention-days: 7
