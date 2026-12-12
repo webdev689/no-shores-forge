@@ -1,14 +1,17 @@
-"""The Dwarven Thunderlock and the Dwarven Pistolet in first person: the forge's own guns (guns3p.py, brass and dark
-steel) in the arm every first-person hand wears (fparm.py, closed as the torch's fist closes, fptorch.arm), drawn as
+"""The Dwarven Thunderlock and Pistolet and the Chainbell in first person: the forge's own guns (guns3p.py, brass and
+dark steel) in the arm every first-person hand wears (fparm.py, closed as the torch's fist closes, fptorch.arm), drawn as
 held things are (fpheldforge.py): the gun alone in each finish, and the hands alone in the bare glove or any armour
 set, cut where the gun lies nearer the eye. Each spec's record 0 is the shot in the game's strips' cells
 (combat/gun/thunderlockStrip.js, pistolStrip.js), 200 x 150 from the screen's bottom right: the Thunderlock's seven
 (the rest, the shot, the flicker, four settling) and the Pistolet's six. Record 1 is the carry at a run (gunSprint.js).
+The Chainbell's shot is two shots and the flicker after each, to run round while it fires, then three settling; its
+record 2 is its reload, the ball drawn off its neck and a full one seated.
 
 A gun is one part, the gun and its arms rigid. Its space is the barrel's: +Z along the bore toward the muzzle, the root
 on the bore's line under the forestock or over the grip, the gun's belly (its grip, its guard) toward +X at no roll.
 The right fist, the left one mirrored, holds the grip, laid by its forearm leaving behind it; on the Thunderlock the
-left hand lies open under the forestock (`CRADLE`). The shot, its smoke and the gems' flare are drawn per frame
+left hand lies open under the forestock (`CRADLE`), and so on the Chainbell, whose reload lays it under the ball
+instead (`ball_hand`). The shot, its smoke and the gems' flare are drawn per frame
 (`over`, `frame_light`); the metals and the wood are dressed for the eye (guns3p.py `LOOK`)."""
 import math
 import os
@@ -39,10 +42,19 @@ SHAPES = {
                     'fore_palm': 0.014, 'fore_side': 0.026, 'fore_turn': 48.0},
     'pistolet': {'focal': 200.0, 'aspect': 1.0, **ARM, 'kind': 'pistolet', 'finish': 'plain', 'grip_r': 0.0215,
                  'grip_at': 0.0, 'grip_turn': 0.0, 'grip_tilt': -20.0},   # the model's origin is the high hold
+    # the Chainbell held as the Thunderlock is, its butt, grip and forestock the same; `ball_hand` (a reload's own
+    # shape) lays the left hand open under the ball's boss instead, `ball_palm` under it
+    'chainbell': {'focal': 200.0, 'aspect': 1.0, **ARM, 'kind': 'chainbell', 'finish': 'plain', 'grip_r': 0.0185,
+                  'grip_at': 0.0, 'grip_turn': 0.0, 'grip_tilt': -25.0, 'fore_r': 0.0175, 'fore_at': 0.0,
+                  'fore_palm': 0.014, 'fore_side': 0.026, 'fore_turn': 48.0, 'ball_hand': 0.0, 'ball_palm': 0.012},
 }
 # the lock's moving parts, by the frame (each pose's, from its spec's `lock`): the cock let fall forward from cocked
 # onto the frizzen, the frizzen flung open off the pan; degrees forward about the line across the gun
 JOINTS = (('cock', 4.0, (0.0, 50.0), 10.0, 0.0), ('frizzen', 4.0, (0.0, 90.0), 10.0, 0.0))
+# the Chainbell's: its chain run on by a share of a cup's pitch (its cogs turned with it), each frame's `chain`; its
+# ball and the hand under it moved off its seat, each frame's `ball` (metres in the part's space)
+BELL_JOINTS = (('chain', 1.0, (0.0, 1.0), 0.25, 0.0),)
+JOINTS_OF = {'thunderlock': JOINTS, 'pistolet': JOINTS, 'chainbell': BELL_JOINTS}
 FINISHES = ('plain', 'gilded')   # guns3p.FINISHES
 
 
@@ -59,7 +71,11 @@ def _frame(z, x):
 
 
 _GUNS = {}
-_LABELS = {}   # each gun's vertices: 1 the cock's, 2 the frizzen's, 0 the rest
+# each gun's vertices: 1 the cock's, 2 the frizzen's, 0 the rest; the Chainbell's 1 and 2 its cogs', 3 its chain's
+# cups and pellets, 4 its ball's
+_LABELS = {}
+_STEPS = {}   # the Chainbell's vertices' way along the chain to the next cup: a cup's pitch for its chain's, else none
+_LEFT = {}   # where the left arm's vertices start in a gun's part (`scene`)
 
 
 def gun_mesh(kind, finish):
@@ -70,10 +86,9 @@ def gun_mesh(kind, finish):
     if key in _GUNS:
         return _GUNS[key]
     import bpy
-    build = guns3p.build_thunderlock if kind == 'thunderlock' else guns3p.build_pistolet
-    obs = build(finish, name=f'fp.{kind}.{finish}')
+    obs = guns3p.BUILD[kind](finish, name=f'fp.{kind}.{finish}')
     dg = bpy.context.evaluated_depsgraph_get()
-    vs, qs, ms, ls, at = [], [], [], [], 0
+    vs, qs, ms, ls, ss, at = [], [], [], [], [], 0
     for ob in obs:
         ev = ob.evaluated_get(dg)
         me = ev.to_mesh()
@@ -88,21 +103,39 @@ def gun_mesh(kind, finish):
         vs.append(co)
         qs.append(tris + at)
         ms.append(np.array([OWN.index(n) for n in names], dtype=np.int64))
-        part_of = ob.name.rsplit('.', 1)[-1]
-        ls.append(np.full(len(co), 1 if part_of in guns3p.COCK_PARTS else 2 if part_of == 'frizzen' else 0))
+        label, step = _label(kind, ob.name)
+        ls.append(np.full(len(co), label))
+        ss.append(np.tile(step, (len(co), 1)))
         at += len(co)
         ev.to_mesh_clear()
     for ob in obs:
         bpy.data.objects.remove(ob, do_unlink=True)
     _GUNS[key] = (np.concatenate(vs), np.concatenate(qs), np.concatenate(ms))
     _LABELS[key] = np.concatenate(ls)
+    _STEPS[key] = np.concatenate(ss)
     return _GUNS[key]
+
+
+def _label(kind, name):
+    """A gun's object's label among its moving parts (`_LABELS`) and its way along the chain to the next cup."""
+    import guns3p
+    piece = name.rsplit('.', 1)[-1]
+    if kind != 'chainbell':
+        return (1 if piece in guns3p.COCK_PARTS else 2 if piece == 'frizzen' else 0), np.zeros(3)
+    import chainbell3p
+    part_of = chainbell3p.part_of(name)
+    if part_of != 'chain':
+        return {'cog0': 1, 'cog1': 2, 'ball': 4}.get(part_of, 0), np.zeros(3)
+    pts, _ = chainbell3p.chain_path()
+    k = int(piece.lstrip('linkpellet'))
+    a, b = pts[k], pts[(k + 1) % len(pts)]
+    return 3, guns3p._frame((0.0, b[0], b[1])) - guns3p._frame((0.0, a[0], a[1]))
 
 
 def root(kind):
     """The part's root in the gun's own frame: on the bore's line, where the fist holding the barrel side is."""
     import guns3p
-    if kind == 'thunderlock':
+    if kind in guns3p.RIFLES:
         return np.array(guns3p.FORESTOCK) - np.array([guns3p.FORE_DROP, 0.0, 0.0])   # the forestock's fist, on the bore
     return np.array([guns3p.MUZZLE['pistolet'][0], 0.0, 0.0])   # over the grip, on the bore
 
@@ -186,6 +219,8 @@ def hold_pose(S, hold):
 # up its far side, the thumb along the near one, the wrist bent so the forearm drops away (fphand.JOINTS)
 CRADLE = {'knuckle': 55.0, 'fold': 65.0, 'spread': 4.0, 'thumb_in': 20.0, 'thumb_bend': 15.0, 'wrist': -50.0,
           'tilt': 0.0}
+# the hand under the Chainbell's ball in a reload: opener, its fingers round the ball's foot
+BALL_CRADLE = {**CRADLE, 'knuckle': 38.0, 'fold': 42.0, 'spread': 9.0, 'thumb_in': 8.0}
 # the palm as the rest arm holds it (fparm.arm, the left): its thumb's side, the way it faces, the fingers' way
 PALM_REST = np.array([[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]]).T
 
@@ -198,8 +233,8 @@ def _kabsch(a, b):
     return Vt.T @ np.diag([1.0, 1.0, d]) @ U.T
 
 
-def _cradle(S, at, fingers, own):
-    """The left arm, its hand open (CRADLE), its palm's middle at `at` facing up the gun's own -X, its fingers' way
+def _cradle(S, at, fingers, own, hand=CRADLE):
+    """The left arm, its hand open (`hand`), its palm's middle at `at` facing up the gun's own -X, its fingers' way
     `fingers` (square to that), dressed as fptorch.arm dresses a fist, its upper arm leading off past the screen:
     (vertices, triangles, material a triangle among fptorch.mats(armour, own))."""
     import fpbow
@@ -208,7 +243,7 @@ def _cradle(S, at, fingers, own):
     v, q, m = fpbow._rest_arm(G, 'L')
     k = fpbow.hand_k(G, 'L')
     R = fparm._RIGS[(k, G.get('cuff') or k, len(v))]
-    vp = fphand.pose(v, R, {**{j[0]: j[4] for j in fphand.JOINTS}, **CRADLE})
+    vp = fphand.pose(v, R, {**{j[0]: j[4] for j in fphand.JOINTS}, **hand})
     palm = R['piece'] == 0
     turned = _kabsch(v[palm], vp[palm]) @ PALM_REST   # the palm's frame as the pose leaves it
     up = np.array([-1.0, 0.0, 0.0])
@@ -227,8 +262,8 @@ def _cradle(S, at, fingers, own):
 
 def scene(S, pose=None):
     """The gun and its arms in the part's space: (vertices, triangles, material a triangle among
-    fptorch.mats(armour, OWN)). The right fist on the grip, its forearm leaving behind it; on the Thunderlock the
-    left hand open under the forestock, cradling it."""
+    fptorch.mats(armour, OWN)). The right fist on the grip, its forearm leaving behind it; on a rifle the left hand
+    open under the forestock, cradling it, or under the Chainbell's ball to draw it off (`ball_hand`)."""
     import guns3p
     kind = S['kind']
     gv, gq, gm = gun_mesh(kind, S.get('finish', 'plain'))
@@ -236,11 +271,17 @@ def scene(S, pose=None):
     pieces = [(gv, gq, gm + len(fparm.mats())),
               _laid(_arm(S, S['grip_r'], S['grip_tilt']), g * S['grip_at'], g, -_grip_front(kind), S['grip_turn'],
                     mirror=True)]
-    if kind == 'thunderlock':   # the support hand cradling the forestock from under it (_cradle)
-        bottom = -guns3p.BORE['thunderlock'] + guns3p.FORE_BOTTOM
+    _LEFT[(kind, S.get('finish', 'plain'))] = sum(len(p[0]) for p in pieces)
+    turn = math.radians(S.get('fore_turn', 0.0))
+    fingers = (0.0, -math.cos(turn), math.sin(turn))
+    if kind == 'chainbell' and S.get('ball_hand'):   # a reload: the hand under the ball's boss, to draw it off
+        import chainbell3p
+        foot = guns3p._frame((0.0, chainbell3p.BALL_AT[0], chainbell3p.BALL_FOOT))
+        pieces.append(_cradle(S, foot + np.array([S['ball_palm'], 0.0, 0.0]), fingers, OWN, BALL_CRADLE))
+    elif kind in guns3p.RIFLES:   # the support hand cradling the forestock from under it (_cradle)
+        bottom = -guns3p.BORE[kind] + guns3p.FORE_BOTTOM
         at = (bottom + S['fore_palm'], S['fore_side'], guns3p.FORESTOCK[2] + S['fore_at'])
-        pieces.append(_cradle(S, at, (0.0, -math.cos(math.radians(S['fore_turn'])),
-                                      math.sin(math.radians(S['fore_turn']))), OWN))
+        pieces.append(_cradle(S, at, fingers, OWN))
     v, q, m = fptorch._join(pieces)
     return v - root(kind), q, m
 
@@ -251,14 +292,33 @@ def part(S):
 
 def posed(v, pose, S):
     """The part at a pose: the gun's cock and frizzen turned as the frame's `cock` and `frizzen` turn them (degrees
-    forward, about the lines across the gun through their pivots, guns3p.lock_pivots); the rest as it stands."""
+    forward, about the lines across the gun through their pivots, guns3p.lock_pivots); the Chainbell's chain run on
+    by the frame's `chain` of a cup's pitch, its cogs turned a tooth's share with it, and its ball and the left arm
+    moved by the frame's `ball`; the rest as it stands."""
     import guns3p
     kind = S['kind']
-    labels = _LABELS.get((kind, S.get('finish', 'plain')))
+    key = (kind, S.get('finish', 'plain'))
+    labels = _LABELS.get(key)
     if labels is None:
         return v
     out = np.array(v, dtype=np.float64, copy=True)
-    for label, joint, pivot in zip((1, 2), ('cock', 'frizzen'), guns3p.lock_pivots(kind)):
+    if kind == 'chainbell':
+        import chainbell3p
+        run = pose.get('chain', 0.0)
+        out[:len(labels)] += run * _STEPS[key]
+        # the chain's top run goes back to the breech, so each cog's top turns back: against the lock's forward
+        turns = [(f'cog{k}', guns3p._frame((0.0, y, z)), -360.0 / teeth)
+                 for k, ((y, z, _), teeth) in enumerate(zip(chainbell3p.COGS, chainbell3p.COG_TEETH))]
+        pose = {**pose, **{name: run * tooth for name, _, tooth in turns}}
+        joints = [(1 + k, name, pivot) for k, (name, pivot, _) in enumerate(turns)]
+        ball = np.asarray(pose.get('ball') or (0.0, 0.0, 0.0), dtype=np.float64)
+        if ball.any():
+            out[:len(labels)][labels == 4] += ball
+            out[_LEFT[key]:] += ball
+    else:
+        joints = [(1 + k, name, pivot) for k, (name, pivot) in enumerate(zip(('cock', 'frizzen'),
+                                                                             guns3p.lock_pivots(kind)))]
+    for label, joint, pivot in joints:
         deg = pose.get(joint, 0.0)
         if not deg:
             continue
@@ -282,7 +342,8 @@ def palette():
 
 
 def variants(rec):
-    return FINISHES
+    """Each finish the gun is drawn in; the pistolet in Errata's too, the Hard Breach's own (guns3p.py `errata`)."""
+    return (*FINISHES, 'errata') if rec.get('part') == 'pistolet' else FINISHES
 
 
 def set_variant(S, variant):
@@ -290,7 +351,7 @@ def set_variant(S, variant):
 
 
 def object_name(rec, variant):
-    return 'Gun' if variant == 'plain' else 'GunGilded'
+    return {'plain': 'Gun', 'gilded': 'GunGilded', 'errata': 'GunErrata'}[variant]
 
 
 def record_name(rec, r, variant):
@@ -306,7 +367,8 @@ BLAST = {'core': 0.012, 'jet': (0.22, 0.020), 'petals': (4, 0.07, 0.010), 'ring'
          'arcs': (4, 0.12, 0.22), 'sparks': 16, 'spark': (0.05, 0.26)}
 WHITE, PALE, BLUE = (255, 255, 250), (196, 230, 255), (92, 170, 255)
 HEAT = ((0.0, (40, 84, 200)), (0.22, BLUE), (0.42, (128, 196, 255)), (0.66, PALE), (0.86, WHITE))
-BLAST_SCALE = {'thunderlock': 1.5, 'pistolet': 1.15}   # each gun's blast and smoke: the long rifle's the larger
+# each gun's blast and smoke: the long rifle's the larger, the Chainbell's the least, for it comes again at once
+BLAST_SCALE = {'thunderlock': 1.5, 'pistolet': 1.15, 'chainbell': 1.0}
 FLICKER_HEAT = 0.58   # the flicker's hottest: its colour under the white-hot the game reads the shot's frame by
 # the jet's, the petals' and the lightning's hottest: a blue-white just under white-hot, so only the heart burns white
 # and the game's muzzle, its largest white-hot body's middle, stays at the barrel's end
@@ -322,6 +384,12 @@ SMOKE = {1: [(0.036, 0.95, 0.000, 0.05)],
          4: [(0.094, 0.66, 0.060, 0.11), (0.080, 0.58, 0.095, 0.06), (0.072, 0.52, 0.075, 0.20)],
          5: [(0.106, 0.46, 0.090, 0.13), (0.090, 0.40, 0.130, 0.08)],
          6: [(0.116, 0.32, 0.122, 0.15)]}
+# the Chainbell's: a thin haze that never hides the next shot, a frame's by its `after` as the record gives it
+BELL_SMOKE = {1: [(0.026, 0.80, 0.000, 0.05)],
+              2: [(0.040, 0.70, 0.010, 0.07), (0.032, 0.60, 0.026, 0.12)],
+              3: [(0.054, 0.56, 0.030, 0.09), (0.044, 0.48, 0.052, 0.15)],
+              4: [(0.066, 0.42, 0.056, 0.11)],
+              5: [(0.076, 0.30, 0.084, 0.13)]}
 PAN_SMOKE = {1: [(0.006, 0.8, 0.008, 0.0)], 2: [(0.010, 0.8, 0.020, 0.0)], 3: [(0.014, 0.6, 0.034, 0.0)],
              4: [(0.017, 0.4, 0.048, 0.0)]}
 SMOKE_TONES = ((0.0, (72, 74, 80)), (0.3, (108, 109, 114)), (0.6, (146, 146, 149)), (0.85, (180, 179, 176)),
@@ -495,9 +563,11 @@ def over(eye, scr, pose, part, frame):
     way = way / max(np.linalg.norm(way), 1e-6)   # the barrel's way on the screen, toward the muzzle
     ppm = S['focal'] / max(float(tip[1]), 0.05)   # pixels a metre at the muzzle
     big = BLAST_SCALE[kind]
-    pan = cam(guns3p.pan_point(kind) - root(kind))
-    (pu,), (pv,) = (tuple(float(x) for x in c) for c in fpstage.project(pan[None], S)[:2])
-    pan_ppm = S['focal'] / max(float(pan[1]), 0.05)
+    primed = kind in guns3p.LOCKS   # a flintlock's pan; the Chainbell has none
+    if primed:
+        pan = cam(guns3p.pan_point(kind) - root(kind))
+        (pu,), (pv,) = (tuple(float(x) for x in c) for c in fpstage.project(pan[None], S)[:2])
+        pan_ppm = S['focal'] / max(float(pan[1]), 0.05)
     out = np.array(scr, dtype=np.float64, copy=True)
     h, w = out.shape[:2]
     lum = out[..., 0] * 0.299 + out[..., 1] * 0.587 + out[..., 2] * 0.114
@@ -508,12 +578,14 @@ def over(eye, scr, pose, part, frame):
     # thins away before it, never cut along a straight line
     cx, cy = pose.get('canvas', [0, 0])[:2]
     fade = np.clip(np.minimum(xx - cx, yy - cy) / EDGE_FADE, 0.0, 1.0)
-    rng = np.random.default_rng(97 * frame + (1 if kind == 'thunderlock' else 2))
+    rng = np.random.default_rng(97 * frame + {'thunderlock': 1, 'pistolet': 2, 'chainbell': 3}[kind])
     k = pose.get('flash', 0.0)
     after = pose.get('after', 0)   # frames since the shot: a record that never fires (the sprint's) draws no smoke
-    _smoke(out, xx, yy, PAN_SMOKE.get(after, []), (pu, pv), np.array([0.0, -1.0]), pan_ppm, rng, fade)
-    _smoke(out, xx, yy, SMOKE.get(after, []), (u, v), way, ppm * big, rng, fade)   # the fire burns before the smoke
-    if k >= 0.5:
+    if primed:
+        _smoke(out, xx, yy, PAN_SMOKE.get(after, []), (pu, pv), np.array([0.0, -1.0]), pan_ppm, rng, fade)
+    smoke = SMOKE if primed else BELL_SMOKE
+    _smoke(out, xx, yy, smoke.get(after, []), (u, v), way, ppm * big, rng, fade)   # the fire burns before the smoke
+    if primed and k >= 0.5:
         _paint(out, _pan_burst(xx, yy, pu, pv, pan_ppm, rng), PAN_HEAT, solid=0.16)
     if k > 0:
         bore, e1, e2 = M[:3, 2], M[:3, 0], M[:3, 1]
@@ -550,8 +622,20 @@ def holds(rec):
     return out
 
 
+def _moves(kind, rec, f):
+    """A frame's moving parts as its record gives them: a flintlock's `lock` (its cock and frizzen), the Chainbell's
+    `chain` and `ball`."""
+    def at(rows, rest):
+        return rows[f] if f < len(rows) else rest
+    if kind == 'chainbell':
+        return {'chain': at(rec.get('chain', []), 0.0), 'ball': at(rec.get('ball', []), [0.0, 0.0, 0.0])}
+    cock, frizzen = at(rec.get('lock', []), (0.0, 0.0))
+    return {'cock': cock, 'frizzen': frizzen}
+
+
 def write_fit(spec_path):
-    """The spec's poses (<spec>-fit.json) made from its records' holds, each frame a pose fpstage.pose_matrix places."""
+    """The spec's poses (<spec>-fit.json) made from its records' holds, each frame a pose fpstage.pose_matrix places.
+    A frame's `after` counts from the record's first shot, or is the record's own (the Chainbell's, shot on shot)."""
     __import__('bpy')   # Blender first: the gun's model reads its mathutils
     import fpforge
     import fpmodel
@@ -559,13 +643,12 @@ def write_fit(spec_path):
     table = {}
     for r, rec in enumerate(spec['records']):
         S = fpmodel.shape_for(r)
-        flash, lock = rec.get('flash', []), rec.get('lock', [])
+        flash = rec.get('flash', [])
         shot = next((f for f, k in enumerate(flash) if k > 0), None)
         for f, h in enumerate(holds(rec)):
-            cock, frizzen = lock[f] if f < len(lock) else (0.0, 0.0)
-            table[f'{r}:{f}'] = {**hold_pose(S, h), 'flash': flash[f] if f < len(flash) else 0.0, 'cock': cock,
-                                 'frizzen': frizzen, 'after': 0 if shot is None or f < shot else f - shot + 1,
-                                 'canvas': fpforge.rect(rec)}
+            after = rec['after'][f] if 'after' in rec else 0 if shot is None or f < shot else f - shot + 1
+            table[f'{r}:{f}'] = {**hold_pose(S, h), 'flash': flash[f] if f < len(flash) else 0.0,
+                                 **_moves(S['kind'], rec, f), 'after': after, 'canvas': fpforge.rect(rec)}
     fpforge.write_table(spec_path[:-len('.json')] + '-fit.json', table)
     return table
 

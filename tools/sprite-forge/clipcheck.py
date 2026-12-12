@@ -2,14 +2,15 @@
 cuirass, a pauldron through hair, a blade sunk into a thigh. Strips only, no render.
 
     python -I tools/sprite-forge/clipcheck.py --body male [--anims walk,idle] [--strips <layers dir>] \\
-        [--json out.json] [--sheet worst.png --worst 40]
+        [--looks index.json] [--json out.json] [--sheet worst.png --worst 40]
 
 Each pair of layers a look can wear together is laid on one canvas by its roots (forgeLayers.js `layerCellOf`) and
 weighed as the composer weighs them: each drawn nearer by its order where their parts meet, armour over the clothes
 under it by its cover (forgeLayers.js `composeFrame`, `ordersMeet`). A texel of the layer meant to lie outside that
 loses to the inner one, with the outer's surface under `GAP` behind the inner's, is the inner poking through: a
 surface behind by more is the far side of a form, which the inner rightly hides. A held or worn weapon's surface
-within `TOUCH` of the body's, inside the body's outline, is a blade passing through it."""
+within `TOUCH` of the body's, inside the body's outline, is a blade passing through it: a gun and a
+torch are held weapons too."""
 import argparse
 import json
 import os
@@ -30,7 +31,8 @@ GAP = 0.03     # metres: an outer surface this near behind an inner one is the i
 TOUCH = 0.015  # metres: a weapon's surface this near the body's, inside its outline, passes through it
 EDGE = 1       # texels: an outer layer's own edge is left out, where the render softens it
 ARMOUR = re.compile(r'^(cuirass|greaves|gauntlets|boots|pauldrons|helm|under)_')
-WEAPON = re.compile(r'^(sword|axe|mace|flail|warhammer|dagger|bow|crossbow|staff|sheath|scabbard|quiver)(_|$)')
+WEAPON = re.compile(r'^(sword|axe|mace|flail|warhammer|dagger|bow|crossbow|staff|sheath|scabbard|quiver|thunderlock|'
+                    r'pistolet|chainbell|torch)(_|$)')
 SKIP = re.compile(r'^(horse|spark|lute|flute|recorder|tambourine|shield)(_|$)')
 
 
@@ -155,10 +157,12 @@ def check(s, body, anims, worst_n):
         canvas, place = s.canvas(names, anim)
         for view in range(5):
             for key in range(frames):
-                got = {}
-                lay = lambda n: got.setdefault(n, s.frame(n, anim, view, key, canvas, place))  # noqa: E731
+                got = {}   # each layer's frame, laid once
                 for inner, outer, kind in pairs:
-                    fi, fo = lay(inner), lay(outer)
+                    for n in (inner, outer):
+                        if n not in got:
+                            got[n] = s.frame(n, anim, view, key, canvas, place)
+                    fi, fo = got[inner], got[outer]
                     both = fi[0] & fo[0]
                     if not both.any():
                         continue
@@ -229,11 +233,12 @@ def main():
     ap.add_argument('--body', default='male,female')
     ap.add_argument('--anims', default='')
     ap.add_argument('--strips', default=STRIPS)
+    ap.add_argument('--looks', default=LOOKS)
     ap.add_argument('--json', default='')
     ap.add_argument('--sheet', default='')
     ap.add_argument('--worst', type=int, default=40)
     args = ap.parse_args()
-    looks = json.load(open(LOOKS))
+    looks = json.load(open(args.looks))
     rows, worst, s_of = [], [], {}
     for body in args.body.split(','):
         s = s_of[body] = Strips(looks, body, args.strips)

@@ -37,6 +37,7 @@ SETTLE = 1.0           # seconds it hangs at the first key before the move begin
 STILL = 12.0           # the most seconds it falls
 RESTS = 1e-5           # metres a step: no point moving further than this, it is at rest
 STILL_VERSION = 2      # raised whenever a still move's cloak hangs differently: those strips alone drawn again
+ASTRIDE_VERSION = 1    # raised whenever a cloak lies over a horse differently (`Back`): its ride strips alone drawn again
 REST = 0.25            # seconds it comes to rest at each key, so a frame shows it hanging, never thrown
 CYCLES = 2             # a move that goes round is carried round this many times, the last drawn
 ITERS = 8              # the passes a step puts its lengths and its capsules right
@@ -56,22 +57,110 @@ LIMBS = (('uarm_L', 'farm_L'), ('uarm_R', 'farm_R'), ('farm_L', 'hand_L'), ('far
          ('thigh_L', 'shin_L'), ('thigh_R', 'shin_R'), ('shin_L', 'foot_L'), ('shin_R', 'foot_R'))
 
 
-HORSE_REACH = 0.8      # metres round the seat the horse's barrel and rump are fitted from
+HORSE_REACH = 0.8      # metres round the seat the horse's long way is read from
+BACK_CELL = 0.02       # metres a cell of the horse's top, along it and across it
+BACK_ALONG = 1.3       # metres of it read ahead of the seat and behind: the saddle, the cantle, the bags and the rump
+BACK_ACROSS = 0.5      # and either side of its middle: wider than the barrel and the bags
+SIDEWAYS = 0.5         # a point under the top goes out across the barrel only when that is under this much of the lift
+BACK_EASE = 0.02       # how far it lies off the horse's top: more than off a capsule, as the top is read cell by cell
+
+
+class Back:
+    """The top of a horse and its tack as it stands under a rider: over a grid laid level in the horse's own frame
+    (its long way, across it, and up square to its long way), each cell's height the highest of the hide above its
+    legs, the saddle, its blanket and girth and the bags behind it (drape.py `horse_points`) over that cell or the
+    cells round it. A cloth is held above it (`hold`): wherever a point lies over the horse, under its top, it is
+    lifted onto it, so a cloak lies on the cantle, the bags and the rump and over them, never in them; low beside the
+    barrel it goes out across it instead, so its edge hangs down the flank. Where no part of the horse lies under a
+    point (beside its flank, behind its rump) it hangs free."""
+
+    def __init__(self, P, seat, frame=None, top=None):
+        if frame is not None:   # made from another's: blended (`blend`) or moved into another frame (`moved`)
+            self.o, self.R, self.top = frame[0], frame[1], top
+            return
+        from scipy import ndimage
+        P, seat = np.asarray(P, float), np.asarray(seat, float)
+        near = P[np.linalg.norm(P - seat, axis=1) < HORSE_REACH]
+        c = near.mean(axis=0)
+        ax = np.linalg.svd(near - c, full_matrices=False)[2][0]
+        self.o, self.R = seat, self._axes(ax)
+        q = (P - seat) @ self.R
+        n = int(round(2 * BACK_ALONG / BACK_CELL)), int(round(2 * BACK_ACROSS / BACK_CELL))
+        i = np.floor((q[:, 0] + BACK_ALONG) / BACK_CELL).astype(int)
+        j = np.floor((q[:, 1] + BACK_ACROSS) / BACK_CELL).astype(int)
+        ok = (i >= 0) & (i < n[0]) & (j >= 0) & (j < n[1])
+        top = np.full(n, -np.inf)
+        np.maximum.at(top, (i[ok], j[ok]), q[ok, 2])
+        # each cell as high as the highest round it: no gap between the points a triangle gives lets a point through
+        self.top = ndimage.maximum_filter(top, size=3, mode='constant', cval=-np.inf)
+
+    @staticmethod
+    def _axes(along):
+        """The frame's columns: the horse's long way, across it, and up square to the long way."""
+        along = along / np.linalg.norm(along)
+        up = np.array([0.0, 0.0, 1.0]) - along * along[2]
+        up /= np.linalg.norm(up)
+        return np.stack([along, np.cross(up, along), up], axis=1)
+
+    def moved(self, M):
+        """The same top in the frame `M` (4 x 4) takes the world to."""
+        return Back(None, None, (M[:3, :3] @ self.o + M[:3, 3], M[:3, :3] @ self.R), self.top)
+
+    def blend(self, other, u):
+        """`u` of the way to `other`'s: its place and long way, and each cell's height, where both have one."""
+        o = self.o + (other.o - self.o) * u
+        R = self._axes_in(self.R[:, 0] + (other.R[:, 0] - self.R[:, 0]) * u, self.R[:, 2] + (other.R[:, 2] - self.R[:, 2]) * u)
+        both = np.isfinite(self.top) & np.isfinite(other.top)
+        top = np.where(both, self.top + (other.top - self.top) * u, np.fmax(self.top, other.top))
+        return Back(None, None, (o, R), top)
+
+    @staticmethod
+    def _axes_in(along, up):
+        """A frame from a long way and an up near square to it (both in a frame of their own, not the world's)."""
+        along = along / np.linalg.norm(along)
+        up = up - along * (up @ along)
+        up /= np.linalg.norm(up)
+        return np.stack([along, np.cross(up, along), up], axis=1)
+
+    def hold(self, X, ease):
+        """Each point of `X` (in this top's frame) that lies over the horse below its top put out of it: lifted onto
+        the top, `ease` above, straight up the horse's own up; or, low under the round of its barrel's side, where
+        that is much the shorter way (`SIDEWAYS`), out across it to the first cell it stands clear above, so a cloak's
+        edge hangs down the flank and never heaps on its top, while over the saddle and the bags it is lifted, and
+        no corner of them comes up between a point lifted and the next put aside."""
+        q = (X - self.o) @ self.R
+        n = self.top.shape
+        i = np.floor((q[:, 0] + BACK_ALONG) / BACK_CELL).astype(int)
+        j = np.floor((q[:, 1] + BACK_ACROSS) / BACK_CELL).astype(int)
+        ok = (i >= 0) & (i < n[0]) & (j >= 0) & (j < n[1])
+        h = np.full(len(X), -np.inf)
+        h[ok] = self.top[i[ok], j[ok]]
+        low = np.flatnonzero(np.isfinite(h) & (q[:, 2] < h + ease))
+        if not len(low):
+            return X
+        up = h[low] + ease - q[low, 2]
+        clear = ~(self.top[i[low]] + ease > q[low, 2][:, None])   # each cell across its row it stands clear above
+        cols = np.arange(n[1])
+        right = np.where(clear & (cols > j[low][:, None]), cols, n[1]).min(axis=1)   # past the grid's edge: clear
+        left = np.where(clear & (cols < j[low][:, None]), cols, -1).max(axis=1)
+        y = q[low, 1] + BACK_ACROSS
+        to_right, to_left = right * BACK_CELL + ease - y, (left + 1) * BACK_CELL - ease - y
+        side = np.where(to_right < -to_left, to_right, to_left)
+        lift = up * SIDEWAYS <= np.abs(side)
+        X[low[lift]] += np.outer(up[lift], self.R[:, 2])
+        X[low[~lift]] += np.outer(side[~lift], self.R[:, 1])
+        return X
+
+    def sign(self):
+        """Its place, way and top, rounded: what a cache of the swing tells it by."""
+        t = np.where(np.isfinite(self.top), self.top, -9.0)
+        return np.round(np.concatenate([self.o, self.R.ravel(), t.ravel()]), 3) + 0.0
 
 
 def horse(P, seat):
-    """A horse's barrel and rump as one capsule (its ends, its radius), from its hide's and saddle's points `P`
-    (drape.py `horse_points`) within `HORSE_REACH` of the rider's `seat`: along the way they run longest, as fat as
-    the hide round the middle of that, so a cloak falls over the rump as it falls over the saddle."""
-    P = np.asarray(P, float)
-    near = P[np.linalg.norm(P - np.asarray(seat, float), axis=1) < HORSE_REACH]
-    c = near.mean(axis=0)
-    ax = np.linalg.svd(near - c, full_matrices=False)[2][0]
-    t = (near - c) @ ax
-    lo, hi = np.percentile(t, [5, 95])
-    mid = (t > lo + 0.25 * (hi - lo)) & (t < hi - 0.25 * (hi - lo))
-    r = float(np.percentile(np.linalg.norm((near - c) - np.outer(t, ax), axis=1)[mid], 60))
-    return c + ax * (lo + 0.5 * r), c + ax * (hi - 0.5 * r), r
+    """A horse's top under a rider at `seat`, from its hide's and saddle's points `P` (drape.py `horse_points`):
+    a `Back` a cloak is held above."""
+    return Back(P, seat)
 
 
 def _mats(W):
@@ -247,20 +336,22 @@ class Rig:
 
     def _at(self, W, extra=()):
         """What the cloth hangs from and in, the joints `W` as they stand: in the chest's frame, the yoke's foot at
-        the chains' columns, the capsules (the body's, and `extra` ones in the world, a horse's), the air, the floor,
-        and where each chain's points would hang as hung: from the yoke's foot where it is now, turned as the way down
-        has turned since it was hung."""
+        the chains' columns, the capsules (the body's, and `extra` ones in the world), the tops it is held above
+        (`extra`'s `Back`s, a horse's), the air, the floor, and where each chain's points would hang as hung: from the
+        yoke's foot where it is now, turned as the way down has turned since it was hung."""
         Mc = np.linalg.inv(W['chest'])
         pins = self._yoke(W, Mc, self.ck)
         caps = [((Mc @ np.r_[W[a][:3, 3], 1])[:3], (Mc @ np.r_[W[b][:3, 3], 1])[:3], r) for a, b, r in self.caps]
-        caps += [((Mc @ np.r_[A, 1])[:3], (Mc @ np.r_[B, 1])[:3], r) for A, B, r in extra]
+        caps += [((Mc @ np.r_[A, 1])[:3], (Mc @ np.r_[B, 1])[:3], r) for A, B, r in
+                 (e for e in extra if not isinstance(e, Back))]
+        backs = [e.moved(Mc) for e in extra if isinstance(e, Back)]
         R = W['chest'][:3, :3]
         import drape
         air = R.T @ (drape.Frame(W).y * self.travel)
         floor = (R[2], 0.005 - W['chest'][2, 3])   # a point x lies above the floor where floor[0] @ x >= floor[1]
         turn = _turn(self.down0, self._down(W))
         hung = pins[:, None] + (self.P0 - self.P0[:, :1]) @ turn.T
-        return pins, caps, None, air, floor, hung
+        return pins, caps, backs, air, floor, hung
 
     def _yoke(self, W, Mc, cols=None):
         """The yoke as worn on its bones (in the chest's frame): all of it, or its foot at `cols`."""
@@ -276,7 +367,7 @@ class Rig:
     def _step(self, X, Xp, at, damp):
         """A step of the swing: each point drawn back toward where it lay as hung, swung by gravity's turn away from
         the gravity it was hung in and by the air; then its lengths, its spread and the capsules put right."""
-        pins, caps, _, air, (fn, fd), hung = at
+        pins, caps, backs, air, (fn, fd), hung = at
         v = (X - Xp) / STEP
         acc = self.hold_back[..., None] * (hung - X) + DRAG * (air - v)
         Xn = X + (X - Xp) * math.exp(-damp * STEP) + acc * STEP * STEP
@@ -310,6 +401,8 @@ class Rig:
                 n = np.linalg.norm(d, axis=1, keepdims=True)
                 inside = n[:, 0] < r + EASE
                 free[inside] = c[inside] + d[inside] / np.maximum(n[inside], 1e-9) * (r + EASE)
+            for b in backs:
+                b.hold(free, BACK_EASE)
             below = free @ fn < fd
             free[below] += np.outer(fd - free[below] @ fn, fn)
             Xn[:, 1:] = free.reshape(Xn[:, 1:].shape)
@@ -328,7 +421,8 @@ class Rig:
         def chest(K, e):
             M = np.linalg.inv(K['chest'])
             parts = [(M @ K[j])[:3].ravel() for j in rig.ORDER if j in K]
-            parts += [np.r_[(M @ np.r_[A, 1])[:3], (M @ np.r_[B, 1])[:3], r] for A, B, r in e]
+            parts += [x.moved(M).sign() if isinstance(x, Back) else
+                      np.r_[(M @ np.r_[x[0], 1])[:3], (M @ np.r_[x[1], 1])[:3], x[2]] for x in e]
             return (np.round(np.concatenate(parts), 3) + 0.0).tobytes()   # + 0.0: -0.0 and 0.0 are the same
 
         sign = (anim, tuple(chest(K, e) for K, e in zip(keys, extras)))
@@ -352,8 +446,9 @@ class Rig:
             for s in range(1, steps + 1):
                 u = s / steps
                 ea, eb = extras[a], extras[b]
-                e = ([(A + (A2 - A) * u, B + (B2 - B) * u, r + (r2 - r) * u)
-                      for (A, B, r), (A2, B2, r2) in zip(ea, eb)] if len(ea) == len(eb) else ea)
+                e = ([x.blend(y, u) if isinstance(x, Back) else
+                      (x[0] + (y[0] - x[0]) * u, x[1] + (y[1] - x[1]) * u, x[2] + (y[2] - x[2]) * u)
+                      for x, y in zip(ea, eb)] if len(ea) == len(eb) else ea)
                 X, Xp = self._step(X, Xp, self._at(poses[a].blend(poses[b], u), e), DAMP)
             atb = self._at(keys[b], extras[b])
             for _ in range(int(REST / STEP)):
@@ -376,13 +471,15 @@ class Rig:
             panel = panel + w[..., None] * (X[kk, ll] + np.einsum('rcij,rcj->rci', F[kk, ll], o))
         panel[0] = G[self.k - 1]   # the yoke's foot as the yoke wears it
         flat = panel[1:].reshape(-1, 3)
-        _, caps, _, _, (fn, fd), _ = self._at(W, extra)
+        _, caps, backs, _, (fn, fd), _ = self._at(W, extra)
         for A, B, r in caps:   # every point of it, not the chains' alone, kept off the capsules
             c = _closest(flat, A, B)
             d = flat - c
             n = np.linalg.norm(d, axis=1, keepdims=True)
             inside = n[:, 0] < r + 0.5 * EASE
             flat[inside] = c[inside] + d[inside] / np.maximum(n[inside], 1e-9) * (r + 0.5 * EASE)
+        for b in backs:   # and held above a horse's top
+            b.hold(flat, BACK_EASE)
         below = flat @ fn < fd
         flat[below] += np.outer(fd - flat[below] @ fn, fn)
         panel[1:] = flat.reshape(panel[1:].shape)

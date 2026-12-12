@@ -80,7 +80,10 @@ def _section(s, th):
 def _trim(s):
     """The slot a set's rims, flutes and lines are made in: its plate's own, or the dark plate, graded apart, where its
     trim is darker than its plate (`dark_trim`, elven's), so each rim draws a line between plates, or lighter
-    (`own_trim`, daedric's), so each rim catches a pale light over black."""
+    (`own_trim`, daedric's), so each rim catches a pale light over black; or its glow, where every plate's edge is lit
+    (`lit_edges`, the lattice's: its figure's armoury.py `lit`)."""
+    if s.get('lit_edges'):
+        return GLOW
     return SHADE if s.get('dark_trim') or s.get('own_trim') else PLATE
 
 
@@ -115,7 +118,7 @@ def _finger_lames(m, s, i):
         head, foot = cuts[j] - 0.003, cuts[j + 1] + (0.014 if claw else -0.0015 if j < 2 else 0.0)
         g = sleeve(m, a + d * head, a + d * foot, r * (1.16 - 0.04 * j) + 0.0016, (0.0, 1.0, 0.0),
                    1.25 if claw else 1.75, 0.0012, PLATE, rows=4 if j == 2 else 3, cols=11, flare=0.14, tip=j == 2)
-        if s.get('edge') or s.get('trimlines'):
+        if s.get('edge') or s.get('trimlines') or s.get('lit_edges'):
             tube(m, g[0], 0.0009, _trim(s), n=4)
 
 
@@ -137,8 +140,10 @@ def _thumb_lames(m, s, girth=1.0):
     cuts = (-0.004, Lm, Lm + Lp, Lm + Lp + Ld)
     for j in range(3):
         head, foot = _thumb_w(cuts[j], girth), _thumb_w(cuts[j + 1], girth)
-        sleeve(m, a + d * (cuts[j] - 0.003), a + d * cuts[j + 1], foot * 1.12 + 0.0022, up, 1.85, 0.0012, PLATE,
-               rows=4 if j == 2 else 3, cols=11, flare=max(0.08, head / foot - 1.0), tip=j == 2)
+        g = sleeve(m, a + d * (cuts[j] - 0.003), a + d * cuts[j + 1], foot * 1.12 + 0.0022, up, 1.85, 0.0012, PLATE,
+                   rows=4 if j == 2 else 3, cols=11, flare=max(0.08, head / foot - 1.0), tip=j == 2)
+        if s.get('lit_edges'):   # its head lit as a finger lame's is
+            tube(m, g[0], 0.0009, GLOW, n=4)
 
 
 def _palm_back(u):
@@ -289,6 +294,10 @@ def _vambrace(m, s, k, r, cuff_z, start=0.035):
         for j, length in ((9, 0.05), (16, 0.042)):   # (its rows run from the elbow to the wrist)
             p = g[j, 0]
             spike(m, p, p + np.array([0.6, 0.15, -1.0]) / math.hypot(0.6, 0.15, 1.0) * length, 0.007, PLATE, n=6)
+    if s.get('points') == 'arms':   # the lattice's: two points broken out of its outer edge, out and back toward the
+        for z0 in (0.05, WRIST - 0.08):   # elbow, where its figure's are; the one by the wrist kept below the cuff
+            p = g[min(int(np.searchsorted(z, z0)), seen), 0]
+            spike(m, p, p + np.array([1.0, 0.0, -0.5]) / math.hypot(1.0, 0.5) * 0.06, 0.007, PLATE, n=6)
 
 
 def hand_pieces(material, thumb=1.0, forearm=0.035):

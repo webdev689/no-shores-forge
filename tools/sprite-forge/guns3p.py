@@ -9,7 +9,9 @@ over a brass pan, a brass side plate on the left set with a Dwemer cog round a t
 cog on the butt; a slim brass trigger guard, a brass grip cap and butt plate. The Pistolet is a heavy horse pistol of
 the same make: a dark steel barrel ringed in brass to a finned crown, a walnut stock that runs from a brass nose cap
 back over the lock and curves down into a grip raked well back to a clawed brass pommel, and the same lock. Each has a
-gilded twin, the Hourlock's and the Sunken Sovereign's gold leaf over dark rosewood (`FINISH`). Neither is dyed.
+gilded twin, the Hourlock's and the Sunken Sovereign's gold leaf over dark rosewood (`FINISH`). Neither is dyed. The
+Pistolet has one more, Errata's: old Vale silver over dark rosewood, its enamel the Lattice's red crystal, and shards of
+that crystal grown along its barrel (`ERRATA_SHARDS`).
 
 A gun's own frame is a held weapon's (gear.py): the right fist's grip at the origin, its muzzle up +Z. Its belly (the
 grip, the guard) hangs toward +X, its top (the cock) toward -X, and its right side, the lock's, is -Y. The parts are
@@ -23,20 +25,32 @@ import metals
 
 PISTOL_UNIT = 1.25 / 69.99125109   # a Morrowind unit, a quarter larger, in metres: the holster's measure
 # degrees each grip is raked back from square to the barrel: a rifle's pistol grip, and a flintlock pistol's, steeper
-RAKE = {'thunderlock': 14.0, 'pistolet': 22.0}
+RAKE = {'thunderlock': 14.0, 'pistolet': 22.0, 'chainbell': 14.0}   # the Chainbell's grip is the Thunderlock's
 # each finish's colours (sRGB): dark blued steel, brass, oiled walnut, the teal of Dwemer enamel; the gilded every
-# metal gold leaf over dark rosewood, the enamel a deep gold
+# metal gold leaf over dark rosewood, the enamel a deep gold; Errata's metal the tarnished silver of the old Vale, its
+# brass a brighter silver, its enamel the Lattice's crystal red (client/src/city/crystal.ts `CRYSTAL.red`)
 FINISH = {
     'plain': {'brass': (178, 128, 58), 'steel': (62, 66, 74), 'stock': (58, 34, 21), 'teal': (34, 96, 88),
               'flint': (110, 104, 96), 'bore': (16, 14, 12)},
     'gilded': {'brass': (220, 172, 70), 'steel': (206, 168, 84), 'stock': (46, 24, 18), 'teal': (130, 88, 28),
                'flint': (150, 128, 84), 'bore': (24, 18, 10)},
+    'errata': {'brass': (188, 190, 196), 'steel': (128, 132, 140), 'stock': (40, 24, 22), 'teal': (194, 52, 63),
+               'flint': (110, 104, 96), 'bore': (16, 14, 12)},
 }
-FINISHES = tuple(FINISH)
-KINDS = ('thunderlock', 'pistolet')
-# the layers held in the hand: each gun in each finish in the right fist, and the Pistolet in the left for a pair
-HELD = tuple(f'{kind}{"" if f == "plain" else "_" + f}' for kind in KINDS for f in FINISHES)
+# the finishes every gun is made in; Errata's is the one Pistolet's alone, held in the right fist only
+FINISHES = ('plain', 'gilded')
+KINDS = ('thunderlock', 'pistolet', 'chainbell')
+# the layers held in the hand: each gun in each finish in the right fist, Errata, and the Pistolet in the left for a
+# pair. The Chainbell's come last, so the other guns' layers keep their places
+HELD = (tuple(f'{kind}{"" if f == "plain" else "_" + f}' for kind in KINDS[:2] for f in FINISHES)
+        + ('pistolet_errata',) + tuple(f'chainbell{"" if f == "plain" else "_" + f}' for f in FINISHES))
 OFF = tuple(f'pistolet{"" if f == "plain" else "_" + f}_l' for f in FINISHES)
+# Errata's crystal along the Pistolet's barrel, as it is built: each shard (y along the barrel, its turn about the
+# bore in degrees from the top, toward the gun's right positive, its size in metres), clustered thickest at the breech
+# and thinning toward the muzzle as if the crystal had written itself up the barrel
+ERRATA_SHARDS = ((0.160, 0.0, 0.0050), (0.172, 35.0, 0.0042), (0.181, -30.0, 0.0044), (0.196, 10.0, 0.0038),
+                 (0.208, -40.0, 0.0032), (0.221, 25.0, 0.0030), (0.243, -10.0, 0.0026), (0.262, 30.0, 0.0020))
+ERRATA_GLOW = (0.95, 0.12, 0.15)   # the crystal's own light, the Lattice's red, where the others' gems glow teal
 # the Pistolet is built at a slim pistol's size and then made a heavy horse pistol: a fifth larger every way and
 # thicker still across (its own frame's X and Z, and its Y), about its grip's middle
 PISTOL_SCALE = (1.2, 1.3, 1.2)
@@ -47,12 +61,14 @@ PISTOL_HOLD = 0.044
 PISTOL_SHIFT = (-math.cos(math.radians(RAKE['pistolet'])) * PISTOL_HOLD, 0.0,
                 math.sin(math.radians(RAKE['pistolet'])) * PISTOL_HOLD)
 # each gun's bore over the fist's grip (gun space z)
-BORE = {'thunderlock': 0.088, 'pistolet': _PB * PISTOL_SCALE[0] + PISTOL_SHIFT[0]}
+BORE = {'thunderlock': 0.088, 'pistolet': _PB * PISTOL_SCALE[0] + PISTOL_SHIFT[0], 'chainbell': 0.088}
 # where a gun's muzzle is in its own frame (the bore over the grip, -X), where the left fist holds the Thunderlock's
 # forestock under its barrel (`FORE_DROP` under the bore, between its bands), and the middle of its butt plate, set to
-# the shoulder aimed
+# the shoulder aimed. The Chainbell's forestock and butt are the Thunderlock's, so each rifle is held as the other is
 MUZZLE = {'thunderlock': (-BORE['thunderlock'], 0.0, 0.7805),
-          'pistolet': (-BORE['pistolet'], 0.0, 0.3155 * PISTOL_SCALE[2] - PISTOL_SHIFT[2])}
+          'pistolet': (-BORE['pistolet'], 0.0, 0.3155 * PISTOL_SCALE[2] - PISTOL_SHIFT[2]),
+          'chainbell': (-BORE['chainbell'], 0.0, 0.6900)}
+RIFLES = ('thunderlock', 'chainbell')   # held in both fists
 FORE_DROP = 0.035
 FORE_BOTTOM = 0.052   # the forestock's underside below the bore, where the hand holds it
 FORESTOCK = (MUZZLE['thunderlock'][0] + FORE_DROP, 0.0, 0.43)
@@ -455,6 +471,10 @@ LOOK = {'plain': {'brass': ((1.15, 1.0, 0.5), 0.65, 0.30, (1.0, 0.56, 0.10), 0.4
                   'stock': (1.0, 0.0, 1.00, (1.0, 0.70, 0.45), 0.08, 0.0012, 0.55)},
         'gilded': {'brass': (1.0, 0.5, 0.28, (1.0, 0.80, 0.42), 0.45, 0.0010, 0.35),
                    'steel': (1.0, 0.5, 0.30, (1.0, 0.78, 0.40), 0.40, 0.0010, 0.40),
+                   'stock': (1.0, 0.0, 1.00, (1.0, 0.65, 0.45), 0.08, 0.0012, 0.55)},
+        # Errata's silver a cold sky's, its old tarnish rougher than the gilded leaf
+        'errata': {'brass': (1.0, 0.7, 0.32, (0.80, 0.84, 0.92), 0.42, 0.0010, 0.38),
+                   'steel': (1.0, 0.6, 0.40, (0.74, 0.78, 0.88), 0.36, 0.0010, 0.35),
                    'stock': (1.0, 0.0, 1.00, (1.0, 0.65, 0.45), 0.08, 0.0012, 0.55)}}
 GRAIN = (0.5, 1.45)   # the walnut's grain, dark and light against its colour: figured, so it reads at a texel a cm
 GEM_COLOUR = (0.10, 0.95, 0.80)
@@ -552,9 +572,10 @@ def dress(own, finish):
                 node.inputs['Base Color'].default_value = (c[0] * k[0], c[1] * k[1], c[2] * k[2], 1.0)
                 node.inputs['Roughness'].default_value = rough
         _look(own[n], tint, sky, edge, cavity)
+    glow = ERRATA_GLOW if finish == 'errata' else GEM_COLOUR
     for node in own['teal'].node_tree.nodes:
         if node.type == 'BSDF_PRINCIPLED':
-            node.inputs['Emission Color'].default_value = (*GEM_COLOUR, 1.0)
+            node.inputs['Emission Color'].default_value = (*glow, 1.0)
             node.inputs['Emission Strength'].default_value = GEM_GLOW[0]
     return own
 
@@ -862,6 +883,12 @@ def build_pistolet(finish='plain', name='pistolet'):
     obs.append(_swept(f'{name}.guard', [(0.0, y, z) for y, z in guard], lambda t: (0.0032, 0.0012), M['brass']))
     obs.append(_swept(f'{name}.trigger', [(0.0, 0.0610, 0.0668), (0.0, 0.0600, 0.0595), (0.0, 0.0572, 0.0530),
                                           (0.0, 0.0528, 0.0498)], lambda t: (0.0010, 0.0017 - 0.0007 * t), M['steel']))
+    if finish == 'errata':
+        # each shard half sunk in the barrel's skin, so it reads grown out of the silver, not set on it
+        for k, (y, turn, r) in enumerate(ERRATA_SHARDS):
+            a = math.radians(turn)
+            out = 0.0105 + 0.4 * r
+            obs.append(_gem(f'{name}.shard{k}', (math.sin(a) * out, y, bz + math.cos(a) * out), r, M['teal']))
     return _scaled(obs, PISTOL_SCALE, PISTOL_SHIFT)
 
 
@@ -881,7 +908,14 @@ def _scaled(obs, k, shift=(0.0, 0.0, 0.0)):
     return obs
 
 
-BUILD = {'thunderlock': build_thunderlock, 'pistolet': build_pistolet}
+def build_chainbell(finish='plain', name='chainbell'):
+    """The Chainbell, the make's automatic rifle (chainbell3p.py), in its own frame."""
+    import chainbell3p
+    return chainbell3p.build(finish, name)
+
+
+BUILD = {'thunderlock': build_thunderlock, 'pistolet': build_pistolet, 'chainbell': build_chainbell}
+CLASS_RAKE = 18.0   # the rake a class weapon's hold lays a gun at: the Thunderlock's and the Pistolet's grips' mean
 # a shot's flash: the spell's star of light (gear.py `build_sparks`) in the blue of the orb the guns fire
 FLASH_CORE, FLASH_THREAD = (214, 236, 255), (96, 160, 255)
 
@@ -897,12 +931,12 @@ def class_hold(pose, m):
     """A gun's frame in place of a class weapon's frame `m`, held as gunplay.py's `gun_at` holds it: its raked grip up
     the right fist's line (the hand's +Y, along which `m` runs), its muzzle out over the knuckles (the hand's -Z), its
     top toward the thumb. `m`'s own turn about the fist is a blade's edge, so the hand sets the muzzle. One rake for
-    both guns, their grips' mean: each grip lies within 4 degrees of the fist's line."""
+    every gun (`CLASS_RAKE`): each grip lies within 4 degrees of the fist's line."""
     from mathutils import Matrix, Vector
     H = pose.world()['hand_R'].to_3x3()
     up, knuckles = (H @ Vector((0.0, 1.0, 0.0))).normalized(), H @ Vector((0.0, 0.0, -1.0))
     knuckles = (knuckles - knuckles.project(up)).normalized()
-    r = math.radians(sum(RAKE.values()) / len(RAKE))
+    r = math.radians(CLASS_RAKE)
     muzzle = knuckles * math.cos(r) + up * math.sin(r)
     belly = knuckles * math.sin(r) - up * math.cos(r)
     out = Matrix((belly, muzzle.cross(belly), muzzle)).transposed().to_4x4()
@@ -942,26 +976,47 @@ def gunner(Bare):
     return Gunner
 
 
+def chainbearer(Gunner):
+    """`Gunner` holding a Chainbell: its ball is the gear's `off`, a thing of its own a reload lifts away
+    (gunplay.py `bellreload`); where a frame lays none it is seated, in the gun's own frame."""
+    class Chainbearer(Gunner):
+        def key_gear(self, pose, gear):
+            gear = super().key_gear(pose, gear)
+            m = gear.get('axe')
+            return gear if m is None or gear.get('off') is not None else {**gear, 'off': m}
+    return Chainbearer
+
+
 def held_layers(body, classify, Bare, Layer):
     """Every gun's held layer on `body`: each gun in each finish in the right fist (`HELD`), and the Pistolet in the
-    left for a pair (`OFF`), each with its flash."""
+    left for a pair (`OFF`), each with its flash. A Chainbell's ball is its bearer's `off` (`chainbearer`)."""
+    import chainbell3p
     Gunner = gunner(Bare)
     right = Gunner(body, 'axe')
     made = build_all()
+    bells = {name: made.pop(name) for name in [n for n in made if n.startswith('chainbell')]}
     right.arm_held([ob for obs in made.values() for ob in obs])
     right.flashes = build_flashes()
     left = Gunner(body, 'sword')
     left.flashes = build_flashes()
     off = {name: build(name) for name in OFF}
     left.off = [ob for obs in off.values() for ob in obs]
+    # made last, so the others' parts keep their names and their strips their keys
+    bell = chainbearer(Gunner)(body, 'axe')
+    balls = [ob for obs in bells.values() for ob in obs if chainbell3p.part_of(ob.name) == 'ball']
+    bell.arm_held([ob for obs in bells.values() for ob in obs if ob not in balls])
+    bell.off = balls
+    bell.flashes = build_flashes()
     return ([Layer(name, right, obs + right.flashes, classify) for name, obs in made.items()]
-            + [Layer(name, left, obs + left.flashes, classify) for name, obs in off.items()])
+            + [Layer(name, left, obs + left.flashes, classify) for name, obs in off.items()]
+            + [Layer(name, bell, obs + bell.flashes, classify) for name, obs in bells.items()])
 
 
 def build(layer):
     """A held layer's gun (`HELD`, `OFF`): its kind in its finish, each part its own object named for the layer."""
-    kind = 'thunderlock' if layer.startswith('thunderlock') else 'pistolet'
-    return BUILD[kind]('gilded' if 'gilded' in layer else 'plain', name=layer)
+    kind = next(k for k in KINDS if layer.startswith(k))
+    finish = next((f for f in ('gilded', 'errata') if f in layer), 'plain')
+    return BUILD[kind](finish, name=layer)
 
 
 def build_all():

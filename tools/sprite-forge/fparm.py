@@ -147,6 +147,10 @@ GARMENTS = {
     # a plate gauntlet's glove, held still: mail, as a gauntlet's plates ride a mail glove, so where it shows between
     # them it reads as the mail under the plate, the sleeve's own, not as a hole in the plate (leather, brown or black)
     'glove_under': {'layer': 'hand', 'mat': 'mail', 'make': 'plate'},
+    # a plate set that wears cloth under its plate, not mail: the mail sleeve's and glove's shapes in its under-cloth,
+    # the cloth of its kick's leggings (fparmour.py `dressed`, a set's `cloth_legs`)
+    'cloth_sleeve': {'layer': 'arm', 'mat': 'legging', 'make': 'mail_sleeve'},
+    'cloth_under': {'layer': 'hand', 'mat': 'legging', 'make': 'plate'},
     # a werecreature's arm (fpclaws.py): its forearm a shaggy pelt, its hand the bare hand in the same fur
     'fur': {'layer': 'arm', 'mat': 'fur', 'make': 'fur'},
     'pelt': {'layer': 'hand', 'mat': 'pelt', 'make': 'glove'},

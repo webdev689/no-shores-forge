@@ -1,0 +1,11 @@
+{
+  "pictures": {
+    "tackle/float-plain": {"model": "fishingFloat", "px": 48, "span": 0.22, "words": {"cap": "#e0574a"}, "elevation": 18, "canvas": [24, 48], "anchor": "foot", "seed": 9200},
+    "tackle/float-driftwood": {"model": "fishingFloat", "px": 48, "span": 0.22, "words": {"cap": "#e1dacb"}, "elevation": 18, "canvas": [24, 48], "anchor": "foot", "seed": 9201},
+    "tackle/float-brass_bound": {"model": "fishingFloat", "px": 48, "span": 0.22, "words": {"cap": "#c9a24a"}, "elevation": 18, "canvas": [24, 48], "anchor": "foot", "seed": 9202},
+    "tackle/float-whalebone": {"model": "fishingFloat", "px": 48, "span": 0.22, "words": {"cap": "#f3efe4"}, "elevation": 18, "canvas": [24, 48], "anchor": "foot", "seed": 9203},
+    "tackle/float-lacquered_red": {"model": "fishingFloat", "px": 48, "span": 0.22, "words": {"cap": "#c8352b"}, "elevation": 18, "canvas": [24, 48], "anchor": "foot", "seed": 9204},
+    "tackle/float-gilded": {"model": "fishingFloat", "px": 48, "span": 0.22, "words": {"cap": "#ebcb62"}, "elevation": 18, "canvas": [24, 48], "anchor": "foot", "seed": 9205},
+    "tackle/float-moonscale": {"model": "fishingFloat", "px": 48, "span": 0.22, "words": {"cap": "#a3e2f2"}, "elevation": 18, "canvas": [24, 48], "anchor": "foot", "seed": 9206}
+  }
+}

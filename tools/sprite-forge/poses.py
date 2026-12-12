@@ -166,9 +166,11 @@ def floor_matrix(pose):
     return Matrix.Translation((pose.root_loc.x, pose.root_loc.y, 0.0)) @ Matrix.Rotation(math.radians(pose.yaw), 4, 'Z')
 
 
-def grip(pose, side, at, haft, pole, knuckles=None):
+def grip(pose, side, at, haft, pole, knuckles=None, thumb_up=False):
     """Close the `side` fist around a haft at body-space point `at` running along `haft`: the arm solved to it, the
-    elbow toward `pole`. The fist's long axis is the forearm's line squared to the haft, or `knuckles` if given.
+    elbow toward `pole`. The fist's long axis is the forearm's line squared to the haft, or `knuckles` if given. The
+    back of the hand faces the haft's way crossed with the knuckles', which lays the left thumb up the haft and the
+    right one down it; `thumb_up` lays the right one up it too, toward what the haft holds up.
     Gives the grip as held (world), the haft's direction and how far short of `at` the fist fell: a grip past the
     arm's reach is held where the straight arm puts the fist, so what it holds never floats off the hand."""
     R = root_matrix(pose)
@@ -188,7 +190,10 @@ def grip(pose, side, at, haft, pole, knuckles=None):
     swivel = _adj.get(f'elbow_{side}')
     if swivel:   # the elbow turned about the shoulder-to-wrist line
         pole_w = Matrix.Rotation(math.radians(swivel), 3, (wrist - shoulder).normalized()) @ pole_w
-    solve_arm(pose, side, wrist, pole_w, hand_dir=k, hand_up=haft_w.cross(k))
+    back = haft_w.cross(k)
+    if thumb_up and side == 'R':
+        back = -back
+    solve_arm(pose, side, wrist, pole_w, hand_dir=k, hand_up=back)
     return at_w, haft_w, short
 
 

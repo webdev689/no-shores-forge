@@ -5,23 +5,33 @@ view.
 - The Thunderlock is carried at port arms, across the body, its muzzle up past the left shoulder (`gunready`,
   `gunwalk`). The shot (`gunshot`) brings it down to the right shoulder, aims, fires, kicks back and up, and settles.
   The reload (`gunreload`) brings it across the hip on the left fist while the right winds the coil, as the lore says.
-- The Pistolet is held out before the chest, the forearm up, the muzzle up and a little ahead (`pistolready`,
+- The Pistolet is held out before the chest, the forearm all but level, the muzzle up and ahead (`pistolready`,
   `pistolwalk`). The shot (`pistolshot`) turns the right shoulder to the foe, aims down the straight arm, fires, flips
   up to the shoulder and comes back. The reload (`pistolreload`) brings it before the chest while the left fist rams
   the pellet home.
 - A brace is held out before the chest in both fists (`braceready`, `bracewalk`) and fired right then left
   (`braceshot`), the chest turning to each shot.
+- The Chainbell (chainbell3p.py) is carried as the Thunderlock is, in the Thunderlock's own moves (`gunready`,
+  `gunwalk`, `gunrun`): its butt and forestock are the Thunderlock's. Its fire is its own (`bellshot`): brought down
+  to the shoulder and held there, leant into, firing and firing again while the trigger is held, each shot a short
+  kick; frames 2 to 5 are two shots and go round. Its reload is its own too (`bellreload`): the gun held across the
+  body on the right fist while the left draws the spent ball off by the boss at its foot, takes a full one at the
+  left hip and seats it.
 - At a sprint each is carried as it is held at the ready, on the captured run (poses.py `captured`): the Thunderlock at
   port arms (`gunrun`), a Pistolet up by the right shoulder with the left arm pumping (`pistolrun`), a brace up by both
   (`bracerun`), each Pistolet held out clear of the body. The hold rides the chest, a Pistolet taking half its lean
-  and turn, the Thunderlock all of it, so its barrel lies across the chest as at the ready. A crossbow is carried at
+  and turn, the Thunderlock all of it, so its barrel lies across the chest as at the ready, as it does at the walk;
+  with the Thunderlock in both fists the sprinter's shoulders are held square and the gun rides higher on the chest,
+  clear of the knees driven up under it. A crossbow is carried at
   port arms in its own sprint (`xbowrun`): its stock through the right fist behind the lock, its butt by the right
   hip, its prod up by the left shoulder over the left fist (`xbow`).
 
 A key is where the gun's grip is, the way its muzzle points and the way its top faces. The fist is solved onto the
 grip, closed round it (guns3p.py `RAKE`), and the gun is laid where the fist holds it, so it never floats off
-the hand. The left fist holds the Thunderlock's forestock. A shot's flash at the muzzle goes to the gear as `flash`
-(guns3p.py `gunner`), what the left hand holds as `off`.
+the hand. A Pistolet held up (at rest, walking, at a sprint) is keyed by the arm instead (`arm_hold`): the upper
+arm's way, the muzzle's and the top's, the fist square to the grip, the wrist cocked a little toward the thumb and the
+forearm running on from it, so the hand is never bent to the gun. The left fist holds the Thunderlock's forestock.
+A shot's flash at the muzzle goes to the gear as `flash` (guns3p.py `gunner`), what the left hand holds as `off`.
 
 Points and ways are in body space, as poses.py's: the ground under the body, +X its left, -Y ahead, +Z up."""
 import math
@@ -33,12 +43,14 @@ import poses
 import rig
 
 RIFLE = {'gunready': 1, 'gunwalk': 4, 'gunshot': 6, 'gunreload': 4, 'gunrun': 4}
+BELL = {'bellshot': 6, 'bellreload': 6}   # the Chainbell's own; it is carried in the Thunderlock's
+CARRIED = ('gunready', 'gunwalk', 'gunrun')   # a rifle's carry, the Thunderlock's and the Chainbell's
 PISTOL = {'pistolready': 1, 'pistolwalk': 4, 'pistolshot': 6, 'pistolreload': 4, 'pistolrun': 4}
 BRACE = {'braceready': 1, 'bracewalk': 4, 'braceshot': 6, 'bracerun': 4}
 XBOW = {'xbowrun': 4}   # the crossbow's sprint: a gun's move, so no other weapon is drawn in it
 RUNS = ('gunrun', 'pistolrun', 'bracerun', 'xbowrun')   # the sprints
-GUNPLAY = {**RIFLE, **PISTOL, **BRACE, **XBOW}
-FLASH = {'thunderlock': 2, 'pistolet': 1}   # the flash's size at each gun's muzzle (gear.py SPARKS)
+GUNPLAY = {**RIFLE, **PISTOL, **BRACE, **XBOW, **BELL}
+FLASH = {'thunderlock': 2, 'pistolet': 1, 'chainbell': 1}   # the flash's size at each gun's muzzle (gear.py SPARKS)
 POLE_R, POLE_L = (-1.0, 0.4, -0.6), (1.0, 0.4, -0.6)
 
 # the stances: an alert stand, the left foot a little ahead; the rifleman bladed to the shot, the right shoulder back
@@ -75,8 +87,13 @@ RELOAD_LIFT = [0.0, 0.03, 0.03, 0.06]
 # the Pistolet up by the right shoulder, its muzzle to the sky, its hammer toward the face: where a shot and a reload
 # raise it, and its sprint's carry
 HIGH = ((-0.31, -0.16, 1.30), (-0.12, -0.22, 0.97), (0.0, 1.0, 0.1))
-# the Pistolet at rest and walking: out before the chest at its height, the forearm up, the muzzle up and a little ahead
-HELD = ((-0.30, -0.34, 1.20), (-0.06, -0.42, 0.91), (0.0, 1.0, 0.1))
+# a Pistolet held up (at rest, walking, at a sprint) is keyed by the arm that holds it: (the upper arm's way from the
+# shoulder, the muzzle's way, the top's way), body space on the standing chest. The fist lies square to the grip as the
+# rake sets it, the wrist cocked a little toward the thumb (`WRIST_COCK`), the forearm running on from it, so the elbow
+# is where the upper arm puts it and the hand is never bent to the gun (`arm_hold`).
+# At rest and walking: out before the chest at its height, the elbow by the ribs and a little ahead, the forearm all
+# but level, the muzzle up and ahead
+HELD_ARM = ((-0.35, -0.35, -0.87), (-0.06, -0.74, 0.67), (0.0, 1.0, 0.1))
 # the duellist's shot: brought down, aimed down the straight arm (None: the grip at the arm's reach from the shoulder),
 # fired, flipped up by the kick, steadied and raised again. Each: (the key, how far the muzzle is raised, degrees)
 PISTOL_SHOT = [(((-0.30, -0.36, 1.40), (-0.05, -0.62, 0.78), (0.0, 0.8, 0.6)), 0.0), (None, 2.0), (None, 4.0),
@@ -89,10 +106,12 @@ RAM = [0.16, 0.10, 0.02, None]   # the left fist this far over the muzzle, or le
 # a brace: the right up by its shoulder, the left by its own a little lower and further out, so the two are not
 # mirrors; the shot fires the right and then the left, the chest turning to each
 HIGH_L = ((0.33, -0.20, 1.26), (0.16, -0.26, 0.95), (0.0, 1.0, 0.1))
-HELD_L = ((0.32, -0.38, 1.14), (0.12, -0.46, 0.88), (0.0, 1.0, 0.1))   # the left's at rest and walking, as HELD
+# a brace's left, at rest and walking: further out than the right, so the two are not mirrors
+HELD_ARM_L = ((0.42, -0.34, -0.84), (0.12, -0.76, 0.64), (0.0, 1.0, 0.1))
 BRACE_SHOT = [('aim', 'high', 14), ('fire', 'high', 16), ('kick', 'down', 2), ('high', 'fire', -16),
               ('high', 'kick', -14), ('high', 'high', 0)]
 BRACE_SWAY = (0.03, 0.0, -0.03, 0.0)   # each fist's sway fore (-Y) and aft through the walk, against the stride
+WALK_LIFT = (0.0, 0.015, 0.0, 0.015)   # and its rise on each passing step
 
 
 def _stance(extra, yaw, turn=0.0, lean=0.0):
@@ -121,15 +140,16 @@ def _ways(aim, top):
     return aim, (top - top.project(aim)).normalized()
 
 
-def gun_at(p, side, at, aim, top, pole, hold=True, kind='thunderlock'):
+def gun_at(p, side, at, aim, top, pole, hold=True, kind='thunderlock', thumb_up=False):
     """The gun with its grip at `at` (body space), its muzzle along `aim` and its top toward `top`, as the gear's
-    frame; the `side` fist closed round its grip (`hold`), the grip held where the fist holds it."""
+    frame; the `side` fist closed round its grip (`hold`), the grip held where the fist holds it, its thumb up the
+    grip toward the barrel with `thumb_up` (poses.py `grip`)."""
     aim, top = _ways(aim, top)
     r = math.radians(guns3p.rake(kind))
     up_grip = top * math.cos(r) + aim * math.sin(r)   # up the raked grip, toward the barrel
     R = poses.root_matrix(p)
     if hold:
-        at_w, _, _ = poses.grip(p, side, tuple(at), tuple(up_grip), pole, knuckles=tuple(aim))
+        at_w, _, _ = poses.grip(p, side, tuple(at), tuple(up_grip), pole, knuckles=tuple(aim), thumb_up=thumb_up)
     else:
         at_w = R @ Vector(at)
     rot = R.to_3x3()
@@ -144,8 +164,12 @@ def to_body(p, w):
 FORE_SLIDE = (0.0, -0.03, -0.06, -0.09)   # how far back along the forestock the left fist may slide to reach it
 
 
-def _hold_forestock(p, M):
-    """The left fist on the Thunderlock's forestock, its wrist under it: as far out along it as the arm reaches."""
+STRAIGHTEN = 6   # rounds of turning the left fist onto its forearm and solving the arm again
+
+
+def _hold_forestock(p, M, port=False):
+    """The left fist on the Thunderlock's forestock, its wrist under it: as far out along it as the arm reaches. At
+    port arms the fist turns about the forestock onto its forearm's line, so the wrist does not fold back."""
     rot = poses.root_matrix(p).inverted().to_3x3()
     aim, belly = Vector(M.col[2][:3]), Vector(M.col[0][:3])
     shoulder = p.world()['uarm_L'].translation
@@ -153,7 +177,15 @@ def _hold_forestock(p, M):
         at = M @ (Vector(guns3p.FORESTOCK) + Vector((0.0, 0.0, back)))
         if (at + belly * poses.FIST - shoulder).length <= rig.reach('L'):
             break
-    poses.grip(p, 'L', tuple(to_body(p, at)), tuple(rot @ aim), POLE_L, knuckles=tuple(rot @ -belly))
+    knuckles, haft = rot @ -belly, rot @ aim
+    for _ in range(STRAIGHTEN if port else 1):
+        poses.grip(p, 'L', tuple(to_body(p, at)), tuple(haft), POLE_L, knuckles=tuple(knuckles))
+        W = p.world()
+        fore = rot @ (W['hand_L'].translation - W['farm_L'].translation)
+        fore -= fore.project(haft)
+        if fore.length < 1e-6:
+            break
+        knuckles = fore.normalized()
     return at
 
 
@@ -179,6 +211,7 @@ def _in_chest(p, joint, off):
 FISTS = {'L': True, 'R': True}
 
 
+WRIST_COCK = 15.0   # degrees a held-up Pistolet's fist is cocked toward the thumb off the forearm's line, to raise it
 CHEST_TURN = 0.5   # the share of the chest's lean and turn a pistol takes: the muzzle stays up as the body leans in
 # the Thunderlock takes all of it: its long barrel kept up as the sprint's chest leans in would pass back through it
 RIFLE_TURN = 1.0
@@ -195,21 +228,59 @@ def _on_chest(p, key, yaw, share=CHEST_TURN):
     return tuple(move @ Vector(at)), tuple(rot @ Vector(aim)), tuple(rot @ Vector(top))
 
 
+def arm_hold(p, side, arm, yaw, share=CHEST_TURN, sway=0.0, lift=0.0):
+    """A Pistolet up in the `side` fist, keyed by the arm (`HELD_ARM`): its ways turned `share` of the chest's turn
+    from the standing chest's, as `_on_chest`'s, laid from wherever the move carries the shoulder; the elbow carried
+    `sway` metres fore and `lift` up (a walk's). The fist lies square to the grip as the rake (guns3p.RAKE) sets it
+    under the muzzle, the forearm runs on from it bent `WRIST_COCK` back from the thumb, and the elbow and the wrist
+    follow from the arm's own lengths. Gives the gun's key (grip, muzzle's way, top's way) and the pole that bends
+    the elbow where the arm puts it, for `pistol_at`."""
+    q = _stance(READY, yaw)
+    Rp, Rq = poses.root_matrix(p), poses.root_matrix(q)
+    move = Rp.inverted() @ p.world()['chest'] @ q.world()['chest'].inverted() @ Rq
+    rot = Quaternion().slerp(move.to_quaternion(), share).to_matrix()
+    upper, aim, top = (rot @ Vector(v) for v in arm)
+    a, b = rig.offset(f'farm_{side}').length, rig.offset(f'hand_{side}').length
+    upper = (upper.normalized() + Vector((0.0, -sway / a, lift / a))).normalized()
+    aim = aim.normalized()
+    top = (top - top.project(aim)).normalized()
+    r, c = math.radians(guns3p.rake('pistolet')), math.radians(WRIST_COCK)
+    fist = aim * math.cos(r) - top * math.sin(r)
+    fore = aim * math.cos(r + c) - top * math.sin(r + c)
+    shoulder = Rp.inverted() @ p.world()[f'uarm_{side}'].translation
+    elbow = shoulder + upper * a
+    wrist = elbow + fore * b
+    line = (wrist - shoulder).normalized()
+    pole = (elbow - shoulder) - (elbow - shoulder).project(line)
+    return (tuple(wrist + fist * poses.FIST), tuple(aim), tuple(top)), tuple(pole)
+
+
+def pistol_at(p, side, arm, yaw, share=CHEST_TURN, sway=0.0, lift=0.0):
+    """The Pistolet in the `side` fist as `arm_hold` keys it, its thumb up the grip."""
+    key, pole = arm_hold(p, side, arm, yaw, share, sway, lift)
+    return gun_at(p, side, *key, pole, kind='pistolet', thumb_up=True)
+
+
 # ---- the Thunderlock
 
 def gunready(frame, view, yaw):
     p = _stance(READY, yaw)
     M = gun_at(p, 'R', *PORT, POLE_R)
-    _hold_forestock(p, M)
+    _hold_forestock(p, M, port=True)
     return p, {'axe': M, 'fist': dict(FISTS)}
 
 
+RIFLE_SWAY = (0.0, 0.0, -0.03, 0.0)   # the Thunderlock's sway through the walk: out ahead on a stride, never back
+
+
 def gunwalk(frame, view, yaw):
+    """The walk at port arms, the gun carried on the chest as it turns with the stride, so it lies as clear of it as
+    at the ready."""
     p = _stance(_walk_legs(frame), yaw)
     (x, y, z), aim, top = PORT
-    lift, sway = (0.0, 0.015, 0.0, 0.015)[frame], BRACE_SWAY[frame]
-    M = gun_at(p, 'R', (x, y + sway, z + lift), aim, top, POLE_R)
-    _hold_forestock(p, M)
+    lift, sway = (0.0, 0.015, 0.0, 0.015)[frame], RIFLE_SWAY[frame]
+    M = gun_at(p, 'R', *_on_chest(p, ((x, y + sway, z + lift), aim, top), yaw, RIFLE_TURN), POLE_R)
+    _hold_forestock(p, M, port=True)
     return p, {'axe': M, 'fist': dict(FISTS)}
 
 
@@ -251,12 +322,112 @@ def gunreload(frame, view, yaw):
     return p, {'axe': M, 'fist': dict(FISTS)}
 
 
+# the sprint with the Thunderlock in both fists: the shoulders kept square, as a rifleman's are, so the gun across the
+# chest rides the stride and never swings with it. Each frame's chest keeps this share of its own roll and twist off
+# the sprint's mean, the rest taken out at the spine; the head keeps its captured gaze
+RUN_SWAY = 0.35
+_RUN_MEAN = []
+# and it rides higher on the chest than at the ready, the right fist up by the lower ribs and a little out, so the
+# knee driven up under it never meets the stock
+RUN_PORT = ((-0.13, -0.28, 1.26), PORT[1], PORT[2])
+
+
+def _run_mean():
+    """The captured sprint's chest (body space), its turns averaged over the sprint's frames."""
+    if not _RUN_MEAN:
+        qs = []
+        for f in range(RIFLE['gunrun']):
+            p = poses.captured('run', f, 0.0)
+            q = (poses.root_matrix(p).to_3x3().inverted() @ p.world()['chest'].to_3x3()).to_quaternion()
+            qs.append(q if not qs or q.dot(qs[0]) >= 0 else -q)
+        mean = Quaternion((sum(q.w for q in qs), sum(q.x for q in qs), sum(q.y for q in qs), sum(q.z for q in qs)))
+        mean.normalize()
+        _RUN_MEAN.append(mean)
+    return _RUN_MEAN[0]
+
+
+def _squared(p, keep=RUN_SWAY):
+    """`p`'s chest brought `1 - keep` of the way to the sprint's mean, turned at the spine, the head's gaze kept."""
+    W = p.world()
+    R = poses.root_matrix(p).to_3x3()
+    chest = (R.inverted() @ W['chest'].to_3x3()).to_quaternion()
+    mean = _run_mean()
+    target = mean.slerp(chest if chest.dot(mean) >= 0 else -chest, keep)
+    turn = R @ (target @ chest.inverted()).to_matrix() @ R.inverted()
+    head = W['head'].to_3x3()
+    p.quat['spine'] = (W['pelvis'].to_3x3().inverted() @ turn @ W['spine'].to_3x3()).to_quaternion()
+    p.quat['head'] = (p.world()['neck'].to_3x3().inverted() @ head).to_quaternion()
+    return p
+
+
 def gunrun(frame, view, yaw):
-    """The sprint at port arms."""
-    p = poses.captured('run', frame, yaw)
-    M = gun_at(p, 'R', *_on_chest(p, PORT, yaw, RIFLE_TURN), POLE_R)
-    _hold_forestock(p, M)
+    """The sprint at port arms, the shoulders square."""
+    p = _squared(poses.captured('run', frame, yaw))
+    M = gun_at(p, 'R', *_on_chest(p, RUN_PORT, yaw, RIFLE_TURN), POLE_R)
+    _hold_forestock(p, M, port=True)
     return p, {'axe': M, 'fist': dict(FISTS)}
+
+
+# ---- the Chainbell
+
+# its fire: brought down toward the aim, then held in the shoulder: (None, the muzzle's rise in degrees, how far it is
+# thrust back in metres), as the Thunderlock's aimed keys. Frames 2 to 5 fire twice and go round while the trigger is
+# held: a shot, its kick, a shot, its kick, each kick a short one
+BELL_SHOT = [SHOT[0], (None, 0.5, 0.0), (None, 1.5, 0.012), (None, 3.5, 0.028), (None, 1.0, 0.010),
+             (None, 3.0, 0.024)]
+BELL_LEAN = [2, 6, 5, 3, 5, 3]   # the chest leant into the fire, degrees, rocked a little by each kick
+BELL_FIRES = (2, 4)   # the frames a pellet leaves on
+# its reload: across the body on the right fist, the muzzle up toward the left shoulder and well out ahead, the belly
+# down so the ball hangs where the left hand finds it
+BELL_RELOAD = ((-0.13, -0.27, 1.06), (0.66, -0.52, 0.54), (0.0, 0.15, 1.0))
+# where the ball is, frame by frame: seated (None), or its middle moved off its seat (body space, metres: to the
+# left, ahead, up), or at the left hip where a full one is taken (`BELL_POUCH`, its middle in body space)
+BELL_POUCH = (0.25, -0.13, 0.99)
+BELL_BALL = [None, None, (0.05, 0.0, -0.13), 'pouch', (0.02, 0.0, -0.07), None]
+BELL_RELOAD_LIFT = [0.0, 0.0, 0.01, 0.01, 0.0, 0.03]
+
+
+def _ball_seat():
+    """The ball's middle and the boss at its foot, in the gun's own frame (chainbell3p.py)."""
+    import chainbell3p
+    y, z = chainbell3p.BALL_AT
+    return Vector((-z, 0.0, y)), Vector((-z + chainbell3p.BALL_R + 0.011, 0.0, y))
+
+
+def bellshot(frame, view, yaw):
+    p = _stance(AIM, yaw, lean=BELL_LEAN[frame])
+    key = BELL_SHOT[frame]
+    if key[0] is None:
+        key = aimed(p, key[1], key[2])
+    M = gun_at(p, 'R', *key, POLE_R, kind='chainbell')
+    _hold_forestock(p, M)
+    gear = {'axe': M, 'fist': dict(FISTS)}
+    if frame in BELL_FIRES:
+        gear['flash'] = _flash(M, 'chainbell', yaw)
+    return p, gear
+
+
+def bellreload(frame, view, yaw):
+    """The ball swapped: the gear's `off` is the ball's own frame, the gun's while it is seated."""
+    p = _stance({**READY, 'spine': (8, 0, -2), 'chest': (6, 0, -8), 'neck': (16, 0, 10), 'head': (8, 4, 8)}, yaw)
+    (x, y, z), aim, top = BELL_RELOAD
+    M = gun_at(p, 'R', (x, y, z + BELL_RELOAD_LIFT[frame]), aim, top, POLE_R, kind='chainbell')
+    if frame == 0:   # still on the forestock
+        _hold_forestock(p, M)
+        return p, {'axe': M, 'off': M.copy(), 'fist': dict(FISTS)}
+    middle, boss = _ball_seat()
+    where = BELL_BALL[frame]
+    R = poses.root_matrix(p)
+    if where is None:
+        move = Vector((0.0, 0.0, 0.0))
+    elif where == 'pouch':
+        move = R @ Vector(BELL_POUCH) - M @ middle
+    else:
+        move = R.to_3x3() @ Vector(where)
+    ball = Matrix.Translation(move) @ M
+    rot = R.inverted().to_3x3()
+    poses.grip(p, 'L', tuple(to_body(p, ball @ boss)), tuple(rot @ Vector(M.col[0][:3])), POLE_L)
+    return p, {'axe': M, 'off': ball, 'fist': dict(FISTS)}
 
 
 # ---- the crossbow
@@ -288,22 +459,20 @@ def xbowrun(frame, view, yaw):
 
 def pistolready(frame, view, yaw):
     p = _stance({**READY, **FREE_L}, yaw)
-    return p, {'axe': gun_at(p, 'R', *HELD, POLE_R, kind='pistolet'), 'fist': {'L': False, 'R': True}}
+    return p, {'axe': pistol_at(p, 'R', HELD_ARM, yaw), 'fist': {'L': False, 'R': True}}
 
 
 def pistolwalk(frame, view, yaw):
     p = _stance({**_walk_legs(frame), **_swing_l(frame)}, yaw)
-    (x, y, z), aim, top = HELD
-    lift, sway = (0.0, 0.015, 0.0, 0.015)[frame], BRACE_SWAY[frame]
-    return p, {'axe': gun_at(p, 'R', (x, y + sway, z + lift), aim, top, POLE_R, kind='pistolet'),
+    return p, {'axe': pistol_at(p, 'R', HELD_ARM, yaw, sway=BRACE_SWAY[frame], lift=WALK_LIFT[frame]),
                'fist': {'L': False, 'R': True}}
 
 
 def pistolrun(frame, view, yaw):
     """The sprint with the Pistolet up by the right shoulder, held out clear of the body as a brace's right is
-    (`RUN_HIGH`), the left arm pumping as captured."""
+    (`RUN_ARM`), the left arm pumping as captured."""
     p = poses.captured('run', frame, yaw)
-    return p, {'axe': gun_at(p, 'R', *_on_chest(p, RUN_HIGH, yaw), POLE_R, kind='pistolet'),
+    return p, {'axe': pistol_at(p, 'R', RUN_ARM, yaw),
                'fist': {'L': True, 'R': True}}
 
 
@@ -346,17 +515,15 @@ def pistolreload(frame, view, yaw):
 
 def braceready(frame, view, yaw):
     p = _stance(READY, yaw)
-    return p, {'axe': gun_at(p, 'R', *HELD, POLE_R, kind='pistolet'),
-               'off': gun_at(p, 'L', *HELD_L, POLE_L, kind='pistolet'), 'fist': dict(FISTS)}
+    return p, {'axe': pistol_at(p, 'R', HELD_ARM, yaw), 'off': pistol_at(p, 'L', HELD_ARM_L, yaw),
+               'fist': dict(FISTS)}
 
 
 def bracewalk(frame, view, yaw):
     p = _stance(_walk_legs(frame), yaw)
-    lift, sway = (0.0, 0.015, 0.0, 0.015)[frame], BRACE_SWAY[frame]
-    (rx, ry, rz), ra, rt = HELD
-    (lx, ly, lz), la, lt = HELD_L
-    return p, {'axe': gun_at(p, 'R', (rx, ry + sway, rz + lift), ra, rt, POLE_R, kind='pistolet'),
-               'off': gun_at(p, 'L', (lx, ly - sway, lz + lift), la, lt, POLE_L, kind='pistolet'), 'fist': dict(FISTS)}
+    sway, lift = BRACE_SWAY[frame], WALK_LIFT[frame]
+    return p, {'axe': pistol_at(p, 'R', HELD_ARM, yaw, sway=sway, lift=lift),
+               'off': pistol_at(p, 'L', HELD_ARM_L, yaw, sway=-sway, lift=lift), 'fist': dict(FISTS)}
 
 
 def _brace_key(p, side, state):
@@ -384,27 +551,28 @@ def anims_of(layer):
     left fist's in a brace's alone."""
     if layer in guns3p.OFF:
         return list(BRACE)
-    own = RIFLE if layer.startswith('thunderlock') else {**PISTOL, **BRACE}
+    own = (RIFLE if layer.startswith('thunderlock') else [*CARRIED, *BELL] if layer.startswith('chainbell')
+           else {**PISTOL, **BRACE})
     return [*own, 'hurt', 'spell', *poses.OWN]
 
 
-# a Pistolet up at a sprint, alone or in a brace: each by its shoulder as at rest (HIGH, HIGH_L), held out clear of the
-# body and a little ahead, its muzzle splayed out with it (the owner's)
-RUN_HIGH = ((-0.43, -0.25, 1.28), (-0.22, -0.24, 0.94), (0.0, 1.0, 0.1))
-RUN_HIGH_L = ((0.45, -0.29, 1.24), (0.26, -0.28, 0.92), (0.0, 1.0, 0.1))
+# a Pistolet up at a sprint, alone or in a brace: by its shoulder, held out clear of the body and a little ahead, its
+# muzzle splayed out with it (the owner's): the elbow out and ahead of the ribs
+RUN_ARM = ((-0.61, -0.41, -0.68), (-0.22, -0.24, 0.94), (0.0, 1.0, 0.1))
+RUN_ARM_L = ((0.61, -0.41, -0.68), (0.26, -0.28, 0.92), (0.0, 1.0, 0.1))
 
 
 def bracerun(frame, view, yaw):
     """The sprint with a Pistolet up by each shoulder, held out clear of the body."""
     p = poses.captured('run', frame, yaw)
-    return p, {'axe': gun_at(p, 'R', *_on_chest(p, RUN_HIGH, yaw), POLE_R, kind='pistolet'),
-               'off': gun_at(p, 'L', *_on_chest(p, RUN_HIGH_L, yaw), POLE_L, kind='pistolet'), 'fist': dict(FISTS)}
+    return p, {'axe': pistol_at(p, 'R', RUN_ARM, yaw), 'off': pistol_at(p, 'L', RUN_ARM_L, yaw), 'fist': dict(FISTS)}
 
 
 ANIMS = {'gunready': gunready, 'gunwalk': gunwalk, 'gunshot': gunshot, 'gunreload': gunreload, 'gunrun': gunrun,
          'pistolready': pistolready, 'pistolwalk': pistolwalk, 'pistolshot': pistolshot,
          'pistolreload': pistolreload, 'pistolrun': pistolrun, 'braceready': braceready, 'bracewalk': bracewalk,
-         'braceshot': braceshot, 'bracerun': bracerun, 'xbowrun': xbowrun}
+         'braceshot': braceshot, 'bracerun': bracerun, 'xbowrun': xbowrun, 'bellshot': bellshot,
+         'bellreload': bellreload}
 assert set(ANIMS) == set(GUNPLAY)
 poses.ANIMS.update(ANIMS)
 poses.FISTS.update({a: 'LR' for a in ANIMS})

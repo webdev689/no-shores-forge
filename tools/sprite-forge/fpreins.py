@@ -13,7 +13,8 @@ turns it back about the screen's middle (src/systems/horse/rideHands.js).
 A rein frame is the rein alone, the fist hidden from the eye and the horse held out, so the head hides a rein where it
 passes behind the jaw; the game draws the fist over it. Writes `REIN_<shot>_<side>.png` and
 `FIST_<pose>_<side>{_<Set>}.png` on one canvas centred on the screen's middle, from the highest row a hand or a rein
-reaches to the screen's foot. Plate and mail are grey, which the game dyes as it dyes the fists' gauntlets.
+reaches to the screen's foot; with `--sets`, only those sets' fists, cut on that canvas as published (`RIDE_CANVAS`).
+Plate and mail are grey, which the game dyes as it dyes the fists' gauntlets.
 
 `--bench` draws a bench wagon's lines instead (fpbench.py). The fists are the ride's, drawn in toward the middle and
 down (`BENCH_HANDS`), as a driver holds a pair's lines before the body. From each fist one line runs forward and forks
@@ -77,6 +78,9 @@ PHASE = {'R': 0, 'L': 1}
 # (screen dx outward, dy down, depth, roll)
 STEER = {'in': (24.0, 10.0, -0.06, 16.0), 'out': (-10.0, -5.0, 0.05, -8.0)}
 POSES = ('stand-0', *(f'{g}-{k}' for g in ('walk', 'gallop') for k in range(4)), 'steerIn', 'steerOut')
+# the reins' and fists' canvas as published, reckoned from every set's reach: a set drawn alone (`--sets`) is cut on it,
+# so its fists lie over the published reins (riding.ts `reinPicture` lays a fist only on a rein of its size)
+RIDE_CANVAS = (390, 65)
 REIN_R = 0.007   # metres round: a strap two or three pixels wide at the fist
 REIN = (0.10, 0.05, 0.025)   # its leather, dark
 # a bench line's leather: matte, so a line lying along the view does not shine grey down its length
@@ -592,11 +596,32 @@ def touch_out(args):
     print(f'touch: canvas {cw} x {ch}, from texel {x0}, {y0}, reaching from row {rows.min()}; {len(sets)} sets')
 
 
+def fists_alone(args):
+    """`--sets`: those sets' fists alone (`none` the leather glove), each cut on `RIDE_CANVAS` round the screen's middle
+    from its foot. A fist past it fails: the reins would need drawing again on a larger canvas, as a full run does."""
+    os.makedirs(args.out, exist_ok=True)
+    cw, ch = RIDE_CANVAS
+    for material in [None if s == 'none' else s for s in args.sets.split(',') if s]:
+        frames = render_fists(material, args.samples)
+        alpha = np.any([f[..., 3] > 0 for f in frames.values()], axis=0)
+        rows, cols = np.nonzero(alpha)
+        h, w = alpha.shape
+        x0, y0 = w // 2 - cw // 2, h - ch
+        if cols.min() < x0 or cols.max() >= x0 + cw or rows.min() < y0:
+            raise ValueError(f'{material or "the leather glove"}: its fists reach past the published canvas: columns '
+                             f'{cols.min()}..{cols.max()}, from row {rows.min()}')
+        for key, f in frames.items():
+            stage.write_png(os.path.join(args.out, f'FIST_{key}{"_" + material if material else ""}.png'),
+                            f[y0:y0 + ch, x0:x0 + cw])
+        print(f'{material or "leather glove"}: {len(frames)} fists on {cw} x {ch}, from texel {x0}, {y0}', flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out')
     ap.add_argument('--samples', type=int, default=64)
-    ap.add_argument('--sets', default='', help='these sets alone (the leather glove is `none`), all by default')
+    ap.add_argument('--sets', default='', help="these sets' fists alone (the leather glove is `none`), the reins "
+                    'kept; every set and the reins by default')
     ap.add_argument('--raw', help='render the one `--what` named and keep its frames as raw arrays here')
     ap.add_argument('--what', default='')
     ap.add_argument('--bench', action='store_true', help="a bench wagon's lines (fpbench.py), each kind's")
@@ -647,7 +672,10 @@ def main():
             print(f'{kind}: {len(frames)} line frames on {cw} x {ch}, from texel {x0}, {y0} (reaching from row '
                   f'{rows.min()})', flush=True)
         return
-    sets = run_sets() if not args.sets else [None if s == 'none' else s for s in args.sets.split(',')]
+    if args.sets:   # these sets' fists alone, in this process (so a set registered beside the forge, the Lattice's, is
+        fists_alone(args)   # known), on the published canvas: the reins and the other sets stay as published
+        return
+    sets = run_sets()
     work = tempfile.mkdtemp(prefix='fpreins-')
     shots = {'reins': render_alone('reins', args.samples, work)}
     print('reins: rendered', flush=True)

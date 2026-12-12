@@ -5,7 +5,7 @@ gauntlets', the weapon by its own. So any gauntlets hold any dagger or sword, an
 sleeve.
 
     python -I tools/sprite-forge/fplayers.py --out public/art/studio/forge/WEAPON02/layers [--sets Iron,Chain]
-        [--metals Steel,Daedric] [--samples 256]
+        [--metals Steel,Daedric] [--samples 256]   # `--sets ''` no hand, `--metals ''` no weapon
     python -I tools/sprite-forge/fplayers.py --weapon sword --out public/art/studio/forge/WEAPON04/layers
     python -I tools/sprite-forge/fplayers.py --check   # every record cut from its own canvas, nothing rendered
 
@@ -252,7 +252,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--weapon', default='dagger', choices=sorted(SPEC))
     ap.add_argument('--sets', default='bare,' + ','.join(SETS + armour.GUILDS), help='`bare` the hand every picture wears')
-    ap.add_argument('--metals', default='', help='the makes drawn (`makes_of`, by default)')
+    ap.add_argument('--metals', default=None, help="the makes drawn (`makes_of`, by default; '' none)")
     ap.add_argument('--records', default='')
     ap.add_argument('--samples', type=int, default=256)
     ap.add_argument('--wear-only', action='store_true', help="the weapon layers' wear maps alone, no hand (fpwear.py)")
@@ -283,7 +283,7 @@ def main():
             undress(saved, weapon)
             undesign(weapon, held)
         print(f'hand {s}: {n} frames into {args.out}', flush=True)
-    for metal in [m for m in args.metals.split(',') if m] or makes_of(weapon):
+    for metal in makes_of(weapon) if args.metals is None else [m for m in args.metals.split(',') if m]:
         saved = design(weapon, metal)
         try:
             spec = fpforge.load(spec_path)

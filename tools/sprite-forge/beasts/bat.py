@@ -51,7 +51,8 @@ def palette():
     mats = {
         'fur': hides.hide('fur', (0.018, 0.016, 0.013), (0.04, 0.035, 0.028), mottle=8.0, grain=60.0, relief=0.3,
                           relief_scale=90.0, rough=0.85, spec=0.2),
-        'face': hides.hide('face', (0.3, 0.2, 0.1), (0.5, 0.36, 0.2), mottle=10.0, grain=60.0, relief=0.2,
+        # as dark as 258-grade.json's face was fitted to: any lighter and its grade draws the head one flat colour
+        'face': hides.hide('face', (0.045, 0.03, 0.015), (0.075, 0.054, 0.03), mottle=10.0, grain=60.0, relief=0.2,
                            relief_scale=90.0, rough=0.6, spec=0.3),
         # both sides one red-brown, the top lighter: a hue of its own to each side would grade apart
         'wing': hides.two_sided('wing', ((0.2, 0.1, 0.055), (0.32, 0.17, 0.09)),

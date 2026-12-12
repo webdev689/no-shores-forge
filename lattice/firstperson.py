@@ -1,10 +1,15 @@
 """The Lattice's weapons in first person: each kind's own first-person forge run for the metal `Lattice`, handed the
 Lattice's mesh (arsenal.py) in that forge's frame and its materials on that forge's roles, its crystal graded in its
-own colours, never grey, so no dye touches it. Run from tools/forge/ with Blender's module:
+own colours, never grey, so no dye touches it. Its hands too: each first-person forge that draws an armour set's
+gauntlets, run for the set `Lattice` (`HANDS`). Run from tools/forge/ with Blender's module:
 
-    python -I ../lattice/firstperson.py --weapon mace --out <folder> [--records 0] [--samples 32]"""
+    python -I ../lattice/firstperson.py --weapon mace --out <folder> [--records 0] [--samples 32]
+    python -I ../lattice/firstperson.py --weapon hands --out public/art [--samples 32]   # each hand into its folder"""
 import argparse
+import importlib
+import math
 import os
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -22,6 +27,34 @@ METAL = arsenal.METAL
 # (armoury.py `CRYSTAL`), so it reads the same red under every archive's lamp; held off grey
 CRYSTAL = {'share': [[1.0, 10.0, 30.0, 50.0, 70.0, 90.0, 99.0], [70.0, 120.0, 160.0, 185.0, 205.0, 228.0, 248.0]],
            'colours': armoury.CRYSTAL}
+# its gauntlets' crystal up close: the spread its figure's gauntlets take (their crystal's texels, read back onto
+# armoury.py `CRYSTAL`, at the same shares), deep into the purple of its shadows and up to its pale lit top
+ARM = {'share': [CRYSTAL['share'][0], [36.0, 76.0, 146.0, 174.0, 195.0, 222.0, 255.0]], 'colours': armoury.CRYSTAL}
+# the cloth under its plates (armoury.py `STYLE` `under`; the suit wears no mail), where the sleeve and glove show
+# between them: drawn grey up close, a face the forge's lamp lights through its every step (fpfit.py `exposure`'s
+# albedo of 0.4; its figure's own near black catches no light, a flat tone graded)
+CLOTH = (170, 170, 170)
+# and its light onto the crystal's own dark purple, the shadow end of its colours (armoury.py `CRYSTAL`, 35 to 110,
+# before it turns red; below 35 its last step lands on the palette's neutral black): its shadowed quarter in the
+# palette's deeper purple, its lit rest in the one above (its light's shares over the close-up's frames: 36 a quarter
+# of the way, 130 half), never grey, so no dye lands on it
+UNDER = {'ramp': [[0.0, 36.0, 130.0, 255.0], [35.0, 40.0, 70.0, 110.0], *armoury.CRYSTAL]}
+# its arm up close lit as its figure is (stage.py `LIGHT`): light all round at the share of the key's its figure's world
+# takes (pi x 1 against 5), so its shadows keep their shape for the grade to lay its purple on (the archive's lamp
+# alone leaves a quarter of its crystal unlit, one flat tone graded); its exposure down by as much, its lit faces kept
+# under white
+FILL = math.pi * 1.0 / 5.0
+
+
+def figure_lit(own):
+    """fpstage.py `light_for` with `FILL`: the key's light the brightest tenth of a frame takes (fpfit.py `exposure`'s
+    0.6 of the range, a face of albedo 0.4), and the world added at its share."""
+    def lit(record, frame=None):
+        light = own(record, frame)
+        ev = light.get('exposure', 0.0)
+        key = 0.6 * 4 * math.pi ** 2 / (0.4 * 2.0 ** ev)
+        return dict(light, world=light['world'] + FILL * key, exposure=ev - math.log2(1 + FILL))
+    return lit
 EDGE = 0.002   # a lit edge seen this close: a third person's would be a band
 # the warhammer's bare haft, lit: the archive's haft grade takes it down to the dark core it is, its shading kept (the
 # suit's own dark, so near black before the grade, fell on the grade's blacks, a flat shape up close)
@@ -394,8 +427,83 @@ def shield():
     return fpheldforge.main
 
 
+# ---- the hands, in the Lattice's gauntlets --------------------------------------------------------------------------
+
+def spec(name):
+    """A first-person forge's spec, named from tools/forge/ as its runs name it."""
+    return os.path.join('tools', 'sprite-forge', 'specs', f'{name}.json')
+
+
+def forge(module, *args):
+    """A kind a first-person forge draws by its own run, `args` before the caller's: the Lattice's set is registered
+    (`main`), so the forge dresses the hands in it as in any armour set's (fparmour.py)."""
+    def kind():
+        sys.argv[1:1] = list(args)
+        return importlib.import_module(module).main
+    return kind
+
+
+def sword_left():
+    """The long sword's layer for the left hand (fplayers.py --left), handed the Lattice's as `sword` hands it; no item
+    wears the short."""
+    run = sword()
+    sys.argv[1:1] = ['--metals', METAL, '--left']
+    return run
+
+
+def axe_left():
+    """The battleaxe's frames for the left hand: fpleft.py draws a metal's by fpmetals.py, handed the Lattice's as `axe`
+    hands it."""
+    import fpleft
+    axe()
+    sys.argv[1:3] = ['--spec', spec('WEAPON08'), '--sets', METAL, '--no-shared']   # in place of `axe`'s own weapon
+    return fpleft.main
+
+
+# fpheldforge.py's, a hand in each set
+HELD = ('TORCH', 'SHIELD', 'CROSSBOW', 'FLASK', 'PISTOLET', 'THUNDERLOCK', 'CHAINBELL')
+# every picture of the hands the first person draws in an armour set's gauntlets, as each published set has them: the
+# folder under the site's art it is written to, and its kind; and a pair's left blade, by the same forges
+HANDS = {
+    'fists': ('studio/forge/WEAPON10', forge('fparmour', '--materials', METAL)),
+    'fistsleft': ('studio/forge/WEAPON10', forge('fpleft', '--spec', spec('WEAPON10'), '--sets', METAL, '--no-shared')),
+    'run': ('run', forge('fparmour', '--spec', spec('RUN'), '--materials', METAL)),
+    'cast': ('cast', forge('fparmset', '--spec', spec('CAST'), '--sets', METAL)),
+    'climb': ('climb', forge('fparmset', '--spec', spec('CLIMB'), '--sets', METAL)),
+    'daggerhand': ('studio/forge/WEAPON02/layers',
+                   forge('fplayers', '--weapon', 'dagger', '--sets', METAL, '--metals', '')),
+    'swordhand': ('studio/forge/WEAPON04/layers',
+                  forge('fplayers', '--weapon', 'sword', '--sets', METAL, '--metals', '')),
+    'swordhandleft': ('studio/forge/WEAPON04/layers',
+                      forge('fplayers', '--weapon', 'sword', '--sets', METAL, '--metals', '', '--left')),
+    'bowhands': ('studio/forge/WEAPON09', forge('fpbowlayers', '--metals', '', '--hands', METAL)),
+    **{f'held{name.lower()}': ('studio/forge/held', forge('fpheldforge', '--spec', spec(name), '--hands', METAL))
+       for name in HELD},
+    'heldlantern': ('studio/forge/held', forge('fplantern', '--hands', METAL)),
+    'reins': ('ride', forge('fpreins', '--sets', METAL)),
+    'heldmap': ('', forge('fpheld', '--sets', METAL)),
+    'swordleft': ('studio/forge/WEAPON04/layers', sword_left),
+    'axeleft': ('studio/forge/WEAPON08', axe_left),
+}
+
+
+def hands():
+    """Every one of `HANDS`, each in a process of its own (Blender's state grows with each scene), into its folder
+    under `--out`, the site's art folder."""
+    asked = argparse.ArgumentParser()
+    asked.add_argument('--out', required=True)
+    art, rest = asked.parse_known_args(sys.argv[1:])
+
+    def run():
+        for name, (folder, _) in HANDS.items():
+            subprocess.run([sys.executable, '-I', os.path.abspath(__file__), '--weapon', name,
+                            '--out', os.path.join(art.out, folder), *rest], check=True)
+    return run
+
+
 WEAPONS = {'mace': mace, 'warhammer': warhammer, 'staff': staff, 'axe': axe, 'crossbow': crossbow, 'dagger': dagger,
-           'sword': sword, 'flail': flail, 'bow': bow, 'shield': shield}
+           'sword': sword, 'flail': flail, 'bow': bow, 'shield': shield, 'hands': hands,
+           **{name: kind for name, (_, kind) in HANDS.items()}}
 
 
 def main():
@@ -404,8 +512,21 @@ def main():
     known, rest = asked.parse_known_args()
     arsenal.register()
     arsenal.EDGE = EDGE
-    sys.argv[1:] = [] if known.weapon in ('crossbow', 'shield') else ['--metals', 'Lattice,LatticeShort' if known.weapon == 'sword'
-                                                          else METAL]
+    # its gauntlets' crystal up close, graded as its weapons' is, never grey: no dye touches it (armour.py `CLOSE_UP`)
+    # its figure's gauntlet's touches (armoury.py `lattice_gauntlets`): points out of the vambrace, and the cuff's hem
+    # jagged in 7 teeth, 0.014 deep as the figure's (fparmour.py `_cuff` cuts 0.35 of the depth given); every plate's
+    # edge lit in the crystal's light (armoury.py `lit`), its glow as strong against the arm's lowered exposure
+    colour, strength = armoury.LIGHT
+    A.CLOSE_UP[METAL] = {'cloth_legs': True, 'points': 'arms', 'teeth': (0.04, 7), 'under': ('cloth', CLOTH),
+                         'lit_edges': True, 'seam': (colour, strength * (1 + FILL)),
+                         'grade': {'plate': ARM, 'legging': UNDER}}
+    import fparmour
+    fparmour.OUTFITS[METAL] = ('cloth_sleeve', 'cloth_under')   # its under-cloth beneath its plate, not mail
+    if known.weapon in HANDS and known.weapon not in ('swordleft', 'axeleft'):   # its arm lit as its figure, no blade
+        import fpstage
+        fpstage.light_for = figure_lit(fpstage.light_for)
+    own = known.weapon in ('crossbow', 'shield', 'hands') or known.weapon in HANDS   # a kind that names its own
+    sys.argv[1:] = [] if own else ['--metals', 'Lattice,LatticeShort' if known.weapon == 'sword' else METAL]
     sys.argv += rest
     run = WEAPONS[known.weapon]()   # a kind's own forge may take arguments of its own
     run()

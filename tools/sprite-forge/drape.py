@@ -694,13 +694,17 @@ def settle(G, closed, sup, ease, passes=3):
 
 def ride_clear(drapes, fighter, margin=0.008):
     """Astride, every drape's cloth lifted `margin` off the horse wherever it lies within reach of its hide or saddle,
-    its lining with it: a sleeve's bell or a belt's tails hanging over the saddle lies on it."""
+    its lining with it: a sleeve's bell or a belt's tails hanging over the saddle lies on it. A rigged cloak is held
+    above the horse's top by its rig already (rigcape.py `Back`), and left as it lies: over the thin saddle and bags
+    the nearest of their faces may be the one below, whose way out would push it down into them."""
     if not mounted(fighter):
         return
     import cloth
     P, N = horse_points()
     on = cloth.Surface(P, N)
     for d in drapes:
+        if RIG and getattr(d, 'rig', None) is not None:
+            continue
         n = len(d.verts) // 2
         o = d.verts[:n].copy()
         on.lift(o, o.copy(), margin, 0.0)
@@ -770,7 +774,8 @@ class Cloak(Drape):
         return P, N, under & air
 
     def _ridden(self, W, fighter):
-        """Astride, the horse under it as a capsule round its barrel and rump (rigcape.py `horse`), else none."""
+        """Astride, the top of the horse under it, its hide, saddle and bags, which it lies above (rigcape.py `horse`),
+        else none."""
         if not mounted(fighter):
             return []
         import rigcape

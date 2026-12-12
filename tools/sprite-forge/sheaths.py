@@ -38,12 +38,17 @@ import bows
 import clothes
 import daggers3p
 import driving
+import felling
 import gear
 import gunplay
 import guns3p
 import agility
+import angling
+import animas
 import onehand
 import poses
+import quarrying
+import reaping
 import riding
 import shields3p
 from body import coords
@@ -210,27 +215,29 @@ def _dagger(metal, A):
 
 
 def _finish(f):
-    """A finish's suffix on a layer's name: none for the plain, `_gilded` for the gold."""
+    """A finish's suffix on a layer's name: none for the plain, `_gilded` for the gold, `_errata` for Errata's."""
     return '' if f == 'plain' else f'_{f}'
 
 
 def _guns(lay, A):
     """The guns worn (guns3p.py): each hand's Pistolet in its holster at the other hip, or the holster empty while it
-    is drawn; the Thunderlock slung on the back. Each in each finish. Pieces as `build` gives them."""
+    is drawn; the Thunderlock or the Chainbell slung on the back. Each in each finish, and Errata at the right hand's
+    hip. Pieces as `build` gives them."""
     kinds = []
     for hand, hold in (('', 'holster'), ('_l', 'holster_r')):
         empty = lay(hold, guns3p.build_holster(f'scabbard_pistolet{hand}', A))
         by_layer, held = {f'scabbard_pistolet{hand}': empty}, None
-        for f in guns3p.FINISHES:
+        for f in guns3p.FINISHES + (() if hand else ('errata',)):
             name = f'sheath_pistolet{_finish(f)}{hand}'
             gun = lay(hold, guns3p.build_pistolet(f, name=name))
             by_layer[name] = lay(hold, guns3p.build_holster(f'{name}.holster', A)) + gun
             held = held or gun
         groups = [(empty, LEFT if hand else EMPTY_HOLSTER), (held, LEFT if hand else SHEATHED)]
         kinds.append([(hold, groups, by_layer, False)])
-    slung = {f'sheath_thunderlock{_finish(f)}': lay('sling', guns3p.build_thunderlock(f, f'sheath_thunderlock_{f}'))
-             for f in guns3p.FINISHES}
-    kinds.append([('sling', [(slung['sheath_thunderlock'], SHEATHED)], slung, False)])
+    for kind in guns3p.RIFLES:   # each rifle laid clear by its own girth: the Chainbell's ball stands off the back
+        slung = {f'sheath_{kind}{_finish(f)}': lay('sling', guns3p.BUILD[kind](f, f'sheath_{kind}_{f}'))
+                 for f in guns3p.FINISHES}
+        kinds.append([('sling', [(slung[f'sheath_{kind}'], SHEATHED)], slung, False)])
     return kinds
 
 
@@ -320,11 +327,13 @@ def build(M, A, want=()):
 
 # every worn weapon's layer: a sword's and each metal's dagger's sheathed and its sheath empty, the left hand's too; an
 # axe; each metal's staff; each type of bow in each metal, and the quiver worn with any of them; each hand's Pistolet
-# holstered in each finish and its holster empty; the Thunderlock slung in each finish
+# holstered in each finish and its holster empty; the Thunderlock and the Chainbell slung in each finish
 LEFT_LAYERS = (*(f'{s}_sword_l' for s in ('sheath', 'scabbard')),
                *(f'{s}_dagger_{m.lower()}_l' for m in daggers3p.METALS for s in ('sheath', 'scabbard')))
 GUN_LAYERS = (*(f'sheath_pistolet{_finish(f)}{h}' for h in ('', '_l') for f in guns3p.FINISHES),
-              'scabbard_pistolet', 'scabbard_pistolet_l', *(f'sheath_thunderlock{_finish(f)}' for f in guns3p.FINISHES))
+              'sheath_pistolet_errata',
+              'scabbard_pistolet', 'scabbard_pistolet_l',
+              *(f'sheath_{k}{_finish(f)}' for k in guns3p.RIFLES for f in guns3p.FINISHES))
 BLUNT_LAYERS = (*(f'sheath_mace_{m.lower()}{h}' for m in blunts3p.METALS for h in ('', '_l')),
                 *(f'sheath_{k}_{m.lower()}' for m in blunts3p.METALS for k in ('warhammer', 'flail')))
 LAYERS = (*(f'{s}_{k}' for k in SWORDS for s in ('sheath', 'scabbard')),
@@ -359,11 +368,13 @@ STEP = 0.005    # how finely the push out is found, metres
 
 
 # The frames above are those a worn weapon is laid clear in. It is drawn, rigid where it was laid, in more: the
-# weapon sheathed while the body is struck, casts, drinks, whistles, falls, lies, rides, crouches, jumps and climbs; its sheath
-# empty in every move the blade is in the hand, a foe's own moves too, the shield's, the twin blades', the crouch and
-# the jump; and through the bow's own holds (bowhold.py), the bow in both hands
-STRUCK = ('hurt', 'spell', 'cast', 'quaff', 'whistle', 'death', 'fallen', *riding.RIDE, *driving.DRIVE,
-          *agility.MOVES, *gunplay.RUNS, *bowhold.ANIMS)
+# weapon sheathed while the body is struck, casts, drinks, whistles, plays an Anima (animas.py), works a life skill's
+# tool (`WORK`), falls, lies, rides, crouches, jumps and climbs; its sheath empty in every move the blade is in the
+# hand, a foe's own moves too, the shield's, the twin blades', the crouch and the jump; and through the bow's own
+# holds (bowhold.py), the bow in both hands
+WORK = {**felling.FELL, **quarrying.QUARRY, **reaping.REAP, **angling.ANGLE}   # the life skills' moves, each its tool's
+STRUCK = ('hurt', 'spell', 'cast', 'quaff', 'whistle', *animas.MOVES, *WORK, 'death', 'fallen', *riding.RIDE,
+          *driving.DRIVE, *agility.MOVES, *gunplay.RUNS, *bowhold.ANIMS)
 OWN_MOVES = ('parry', 'warcry', 'breathe', 'thrust', 'chop', 'swing2h', *blows.BLOWS)
 # a crossbow's moves as a player plays them: the shot and the crossbow at rest
 SHOT = ('bow', 'idle_bow', 'walk_bow', 'hurt_bow')
@@ -381,14 +392,14 @@ TORCH_SHEATHS = ('sheath_sword', 'sheath_greatsword', 'sheath_dagger_')   # the 
 def anims_of(layer):
     """The animations a worn weapon's layer is drawn in."""
     if layer.endswith('_l'):
-        return list(dict.fromkeys(LEFT + ('spell', 'cast', 'quaff', 'whistle', 'death', 'fallen', *OWN_MOVES,
-                                          *agility.MOVES)
+        return list(dict.fromkeys(LEFT + ('spell', 'cast', 'quaff', 'whistle', *animas.MOVES, *WORK, 'death',
+                                          'fallen', *OWN_MOVES, *agility.MOVES)
                                   + ((*riding.RIDE, *driving.DRIVE, *SHOT) if layer.startswith('sheath_') else ())))
     if layer == 'scabbard_pistolet':
         return list(EMPTY_HOLSTER + ('death', 'fallen'))
     if layer == 'quiver':
-        return list(dict.fromkeys(NOCKED + ('spell', 'cast', 'quaff', 'whistle', *riding.RIDE, *driving.DRIVE,
-                                            *agility.MOVES, *gunplay.RUNS, *bowhold.ANIMS)))
+        return list(dict.fromkeys(NOCKED + ('spell', 'cast', 'quaff', 'whistle', *animas.MOVES, *WORK, *riding.RIDE,
+                                            *driving.DRIVE, *agility.MOVES, *gunplay.RUNS, *bowhold.ANIMS)))
     if layer.startswith('sheath_crossbow_'):   # put away, or beside the other hand's weapon out; over a shield: away
         return list(dict.fromkeys(SHEATHED + STRUCK + (() if layer.rsplit('_', 1)[1] in shields3p.KINDS else BESIDE)))
     if layer.startswith('slung_shield_'):   # and while an axe, a Pistolet or a crossbow is out (not a blade: a guard)

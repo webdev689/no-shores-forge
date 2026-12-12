@@ -84,6 +84,20 @@ def _lump(item, at, radii, seed, mat, amp=0.16):
     item.add(shapes.wobble(shapes.ellipsoid(radii, at, rings=8, sides=14, flat=0.25), seed, amp), mat, smooth=False)
 
 
+def _grit(item, radii, seed, rock='granite', y=0.0):
+    """A low bed of grit and fine broken stone `radii` (x, y) across under a heap, darker than the stones on it."""
+    bed = shapes.ellipsoid((radii[0], radii[1], 0.01), (0.0, y, 0.0), rings=3, sides=30, flat=0.5)
+    grit = (rock, _patches(0.4, 140.0, seed, 1.0), 0.66)
+    item.add(shapes.wobble(bed, seed, 0.12), Mat(rock, rough=1.0, dim=0.62, bump=(0.7, 160.0), pattern=grit))
+
+
+def _pebbles(item, seed, spots, words):
+    """Loose stones, each `(x, y, size)`: a lump of the forge's `stoneLump` in `words`, `size` times its own."""
+    rng = np.random.RandomState(seed & 0x7fffffff)
+    for k, (x, y, size) in enumerate(spots):
+        _lay(item, 'stoneLump', words, seed + k, (x, y, 0.0), turn=rng.uniform(0, 360), scale=size)
+
+
 # --- brineglass ---
 
 POOL = (0.46, 0.34)
@@ -142,10 +156,39 @@ def nodeBrineglassSpent(item, words, seed):
 
 # --- cairn iron ---
 
+# the grit and loose stones round the cairn's foot, (x, y, size): small, so its own stones stand out over them
+CAIRN_GRAVEL = [(-0.34, -0.14, 0.8), (-0.27, -0.27, 0.65), (-0.15, -0.31, 0.55), (0.12, -0.3, 0.6),
+                (0.29, -0.22, 0.7), (0.35, -0.07, 0.55), (-0.04, -0.33, 0.45), (0.22, -0.31, 0.45)]
+# iron broken off the cairn and lying at its foot: (x, y, size, turn)
+CAIRN_CHIPS = [(-0.17, -0.31, 1.6, 30), (0.17, -0.32, 1.4, -50), (0.33, -0.18, 1.1, 80)]
+# rust run down the stones from the iron in them: (x, y, top, length) of each stain, on the stones' faces to the eye
+CAIRN_STAINS = [(-0.27, -0.16, 0.17, 0.12), (-0.08, -0.1, 0.36, 0.14), (0.05, -0.06, 0.52, 0.12),
+                (0.06, -0.27, 0.12, 0.08)]
+
+
+def _cairn_ground(item, seed):
+    """The ground a cairn stands on: grit, loose stones, and iron chipped off it lying among them."""
+    _grit(item, (0.42, 0.3), seed, y=0.0)
+    _pebbles(item, seed + 30, CAIRN_GRAVEL, STONE)
+
+
+def _stains(item, seed):
+    """Rust run down the cairn's stones from the iron among them: dark streaks narrowing as they go."""
+    rust = Mat('rust', rough=0.9, dim=0.72, pattern=('rust', _patches(0.4, 90.0, seed), 0.7))
+    for x, y, top, length in CAIRN_STAINS:
+        streak = shapes.ellipsoid((0.016, 0.006, length / 2), (x, y, top - length / 2), rings=5, sides=8)
+        item.add(shapes.wobble(streak, seed, 0.25), rust)
+
+
 @model
 def nodeCairnIron(item, words, seed):
-    """Cairn iron: rough stones stacked three courses high in a cairn, the lumps among them weathered out of the
-    highland seamed rust-dark with iron, a nugget catching the light here and there."""
+    """Cairn iron: rough stones stacked three courses high in a cairn on a bed of grit and loose stones, the lumps
+    among them weathered out of the highland seamed rust-dark with iron and streaking the stones below with rust, a
+    nugget catching the light here and there, and iron chipped off it lying at its foot."""
+    _cairn_ground(item, SPOT)
+    for k, (x, y, size, turn) in enumerate(CAIRN_CHIPS):
+        _lay(item, 'ore', IRON, seed + 40 + k, (x, y, 0.0), turn=turn, scale=size)
+    _stains(item, SPOT)
     _lay(item, 'stoneLump', STONE, SPOT, (0.0, 0.2, 0.0), turn=10, scale=4.0)
     _lay(item, 'ore', IRON, seed + 1, (-0.27, 0.0, 0.0), turn=20, scale=4.8)
     _lay(item, 'stoneLump', STONE, SPOT + 2, (0.27, 0.02, 0.0), turn=-30, scale=3.8)
@@ -159,7 +202,8 @@ def nodeCairnIron(item, words, seed):
 @model
 def nodeCairnIronSpent(item, words, seed):
     """The cairn gathered: pulled down to its lowest course, the iron broken out of it, only a dull seam left, and its
-    upper stones thrown down round it."""
+    upper stones thrown down round it on its grit."""
+    _cairn_ground(item, SPOT)
     _lay(item, 'stoneLump', STONE, SPOT, (0.0, 0.2, 0.0), turn=10, scale=4.0)
     _lay(item, 'ore', WORKED, seed + 1, (-0.25, 0.0, 0.0), turn=20, scale=3.4, tip=(0.0, 12.0))
     _lay(item, 'stoneLump', STONE, SPOT + 2, (0.27, 0.02, 0.0), turn=-30, scale=3.8)
@@ -269,8 +313,33 @@ def _opened(item, length, at, turn, shell, nacre, pearl=None):
         item.add(shapes.moved(ball, offset=at, turn=(30.0, -14.0, turn)), pearl)
 
 
+# the moss in hummocks on the bog's bank: (x, y, size), at its ends and before it, so the water still shows
+MOSS = [(-0.41, -0.12, 0.06), (-0.33, -0.25, 0.05), (0.4, -0.13, 0.055), (0.32, -0.26, 0.045), (-0.12, -0.31, 0.045),
+        (0.1, -0.32, 0.04)]
+# duckweed floating on the water, (x, y, radius), and the stones on its bank, (x, y, size)
+DUCKWEED = [(-0.15, -0.22, 0.045), (0.12, -0.24, 0.04), (0.33, -0.1, 0.04), (-0.36, -0.1, 0.035)]
+BANK_STONES = [(0.22, -0.3, 0.55), (-0.22, -0.31, 0.5), (0.42, 0.04, 0.45)]
+
+
+def _bank(item, seed):
+    """The bog's bank: moss grown in hummocks, a few stones, and duckweed floating on the black water."""
+    looks = [Mat('green', rough=0.9, bump=(0.7, 140.0), dim=0.8, pattern=('leaf', _patches(0.4, 70.0, seed), 0.7)),
+             Mat('leaf', rough=0.9, bump=(0.7, 140.0), dim=0.7)]
+    rng = np.random.RandomState(seed & 0x7fffffff)
+    for k, (x, y, size) in enumerate(MOSS):
+        for bump in range(3):
+            at = (x + rng.uniform(-0.6, 0.6) * size, y + rng.uniform(-0.4, 0.4) * size, size * 0.3)
+            hummock = shapes.ellipsoid((size, size * 0.8, size * 0.55), at, rings=6, sides=10, flat=0.4)
+            item.add(shapes.wobble(hummock, seed + k * 3 + bump, 0.25), looks[(k + bump) % 2])
+    _pebbles(item, seed + 50, BANK_STONES, WET)
+    weed = Mat('leaf', rough=0.7, dim=1.15, pattern=('green', _patches(0.5, 120.0, seed + 1), 0.8))
+    for k, (x, y, radius) in enumerate(DUCKWEED):
+        pad = shapes.ellipsoid((radius, radius * 0.75, 0.003), (x, y, 0.026), rings=2, sides=14, flat=0.5)
+        item.add(shapes.wobble(pad, seed + 60 + k, 0.3), weed)
+
+
 def _bog(item, seed):
-    """Black bog water in a bank of peat, reeds standing behind it."""
+    """Black bog water in a bank of peat, reeds standing behind it, moss, stones and duckweed on and round it."""
     _pool(item, (BOG[0] + 0.08, BOG[1] + 0.08), Mat('brown', rough=0.95, bump=(0.5, 60.0), dim=0.85), seed, depth=0.02)
     sheen = ('smoky', _patches(0.12, 6.0, seed), 0.7)
     _pool(item, BOG, Mat('black', rough=0.06, spec=1.0, pattern=sheen), seed + 1, z=0.012)
@@ -284,6 +353,7 @@ def _bog(item, seed):
         if head:
             cattail = shapes.ellipsoid((0.022, 0.022, 0.065), (top[0], y, height - 0.09), rings=6, sides=10)
             item.add(cattail, Mat('brown', rough=0.8, bump=(0.4, 120.0)))
+    _bank(item, seed)
 
 
 @model
