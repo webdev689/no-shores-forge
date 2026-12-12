@@ -284,6 +284,12 @@ def build(M, A, want=()):
             if not want or name in want:
                 obs = lay('back_up', blunts3p.build(kind, metal, name, chain))
                 kinds.append([('back_up', [(obs, SHEATHED)], {name: obs}, False)])
+    for look, layer in blunts3p.OWN.items():   # an own look's flail or warhammer on the back, as its metal's is
+        name = f'sheath_{layer}'
+        if not want or name in want:
+            chain = HANGING if layer.startswith('flail') else blunts3p.CHAIN
+            obs = lay('back_up', blunts3p.build(layer.split('_')[0], look, name, chain))
+            kinds.append([('back_up', [(obs, SHEATHED)], {name: obs}, False)])
     for metal in bows.METALS:
         staff = lay('staff', gear.build_staff(M, metal))
         kinds.append([('staff', [(staff, SHEATHED)], {f'sheath_staff_{metal.lower()}': staff}, False)])
@@ -335,7 +341,8 @@ GUN_LAYERS = (*(f'sheath_pistolet{_finish(f)}{h}' for h in ('', '_l') for f in g
               'scabbard_pistolet', 'scabbard_pistolet_l',
               *(f'sheath_{k}{_finish(f)}' for k in guns3p.RIFLES for f in guns3p.FINISHES))
 BLUNT_LAYERS = (*(f'sheath_mace_{m.lower()}{h}' for m in blunts3p.METALS for h in ('', '_l')),
-                *(f'sheath_{k}_{m.lower()}' for m in blunts3p.METALS for k in ('warhammer', 'flail')))
+                *(f'sheath_{k}_{m.lower()}' for m in blunts3p.METALS for k in ('warhammer', 'flail')),
+                *(f'sheath_{layer}' for layer in blunts3p.OWN.values()))
 LAYERS = (*(f'{s}_{k}' for k in SWORDS for s in ('sheath', 'scabbard')),
           *(f'{s}_dagger_{m.lower()}' for m in daggers3p.METALS for s in ('sheath', 'scabbard')),
           'sheath_axe', *(f'sheath_staff_{m.lower()}' for m in bows.METALS), *BLUNT_LAYERS,

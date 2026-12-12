@@ -26,7 +26,9 @@ METALS = fpmaces.METALS
 assert set(METALS) == set(flails.METALS) == set(fpwarhammers.METALS)
 # each weapon's first-person archive, and the class weapon it is held as
 KINDS = {'mace': ('WEAPON05', 'sword'), 'flail': ('WEAPON06', 'axe'), 'warhammer': ('WEAPON07', 'axe')}
-LAYERS = tuple(f'{kind}_{metal.lower()}' for kind in KINDS for metal in METALS)
+# an Atheric's own mace, flail or warhammer (metals.py `OWN`): its look to its layer
+OWN = {name: layer for name, layer in metals.OWN_LAYERS.items() if metals.OWN[name][0] in KINDS}
+LAYERS = tuple(f'{kind}_{metal.lower()}' for kind in KINDS for metal in METALS) + tuple(OWN.values())
 HELD = {name: KINDS[name.split('_')[0]][1] for name in LAYERS}
 # metres from the right fist to the butt's foot, where the first-person make stops at the fist. The sword's attack
 # closes the left fist 9 cm under the right, so a mace's haft runs on past it; the axe's closes it up the haft, so a
@@ -169,5 +171,6 @@ def build(kind, metal, name=None, chain=CHAIN):
 
 def build_all():
     """Every metal's mace, flail and warhammer, each one object in its own frame, its materials by role: the layer's
-    name to [object]."""
-    return {f'{kind}_{metal.lower()}': build(kind, metal) for metal in METALS for kind in KINDS}
+    name to [object]. And each own look's."""
+    out = {f'{kind}_{metal.lower()}': build(kind, metal) for metal in METALS for kind in KINDS}
+    return out | {layer: build(metals.OWN[name][0], name) for name, layer in OWN.items()}

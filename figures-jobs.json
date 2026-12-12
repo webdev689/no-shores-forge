@@ -2,265 +2,193 @@
   {
     "set": "classic",
     "body": "male",
-    "anims": "bellshot",
-    "name": "classic-male-bellshot"
-  },
-  {
-    "set": "classic",
-    "body": "male",
-    "anims": "bellreload",
-    "name": "classic-male-bellreload"
-  },
-  {
-    "set": "classic",
-    "body": "male",
-    "anims": "bellshotwalk",
-    "name": "classic-male-bellshotwalk"
-  },
-  {
-    "set": "classic",
-    "body": "male",
-    "anims": "bellreloadwalk",
-    "name": "classic-male-bellreloadwalk"
-  },
-  {
-    "set": "classic",
-    "body": "female",
-    "anims": "bellshot",
-    "name": "classic-female-bellshot"
-  },
-  {
-    "set": "classic",
-    "body": "female",
-    "anims": "bellreload",
-    "name": "classic-female-bellreload"
-  },
-  {
-    "set": "classic",
-    "body": "female",
-    "anims": "bellshotwalk",
-    "name": "classic-female-bellshotwalk"
-  },
-  {
-    "set": "classic",
-    "body": "female",
-    "anims": "bellreloadwalk",
-    "name": "classic-female-bellreloadwalk"
-  },
-  {
-    "set": "wardrobe",
-    "body": "male",
-    "anims": "bellshot",
-    "name": "wardrobe-male-bellshot"
-  },
-  {
-    "set": "wardrobe",
-    "body": "male",
-    "anims": "bellreload",
-    "name": "wardrobe-male-bellreload"
-  },
-  {
-    "set": "wardrobe",
-    "body": "male",
-    "anims": "bellshotwalk",
-    "name": "wardrobe-male-bellshotwalk"
-  },
-  {
-    "set": "wardrobe",
-    "body": "male",
-    "anims": "bellreloadwalk",
-    "name": "wardrobe-male-bellreloadwalk"
-  },
-  {
-    "set": "wardrobe",
-    "body": "female",
-    "anims": "bellshot",
-    "name": "wardrobe-female-bellshot"
-  },
-  {
-    "set": "wardrobe",
-    "body": "female",
-    "anims": "bellreload",
-    "name": "wardrobe-female-bellreload"
-  },
-  {
-    "set": "wardrobe",
-    "body": "female",
-    "anims": "bellshotwalk",
-    "name": "wardrobe-female-bellshotwalk"
-  },
-  {
-    "set": "wardrobe",
-    "body": "female",
-    "anims": "bellreloadwalk",
-    "name": "wardrobe-female-bellreloadwalk"
-  },
-  {
-    "set": "armour",
-    "body": "male",
-    "anims": "bellshot",
-    "name": "armour-male-bellshot"
-  },
-  {
-    "set": "armour",
-    "body": "male",
-    "anims": "bellreload",
-    "name": "armour-male-bellreload"
-  },
-  {
-    "set": "armour",
-    "body": "male",
-    "anims": "bellshotwalk",
-    "name": "armour-male-bellshotwalk"
-  },
-  {
-    "set": "armour",
-    "body": "male",
-    "anims": "bellreloadwalk",
-    "name": "armour-male-bellreloadwalk"
-  },
-  {
-    "set": "armour",
-    "body": "female",
-    "anims": "bellshot",
-    "name": "armour-female-bellshot"
-  },
-  {
-    "set": "armour",
-    "body": "female",
-    "anims": "bellreload",
-    "name": "armour-female-bellreload"
-  },
-  {
-    "set": "armour",
-    "body": "female",
-    "anims": "bellshotwalk",
-    "name": "armour-female-bellshotwalk"
-  },
-  {
-    "set": "armour",
-    "body": "female",
-    "anims": "bellreloadwalk",
-    "name": "armour-female-bellreloadwalk"
-  },
-  {
-    "set": "hair",
-    "body": "male",
-    "anims": "bellshot,bellreload,bellshotwalk,bellreloadwalk",
-    "name": "hair-male"
-  },
-  {
-    "set": "hair",
-    "body": "female",
-    "anims": "bellshot,bellreload,bellshotwalk,bellreloadwalk",
-    "name": "hair-female"
-  },
-  {
-    "set": "beast",
-    "body": "male",
-    "anims": "bellshot,bellreload,bellshotwalk,bellreloadwalk",
-    "name": "beast-male"
-  },
-  {
-    "set": "beast",
-    "body": "female",
-    "anims": "bellshot,bellreload,bellshotwalk,bellreloadwalk",
-    "name": "beast-female"
-  },
-  {
-    "set": "lattice",
-    "body": "male",
-    "anims": "bellshot",
-    "name": "lattice-male-bellshot"
-  },
-  {
-    "set": "lattice",
-    "body": "male",
-    "anims": "bellreload",
-    "name": "lattice-male-bellreload"
-  },
-  {
-    "set": "lattice",
-    "body": "male",
-    "anims": "bellshotwalk",
-    "name": "lattice-male-bellshotwalk"
-  },
-  {
-    "set": "lattice",
-    "body": "male",
-    "anims": "bellreloadwalk",
-    "name": "lattice-male-bellreloadwalk"
-  },
-  {
-    "set": "lattice",
-    "body": "female",
-    "anims": "bellshot",
-    "name": "lattice-female-bellshot"
-  },
-  {
-    "set": "lattice",
-    "body": "female",
-    "anims": "bellreload",
-    "name": "lattice-female-bellreload"
-  },
-  {
-    "set": "lattice",
-    "body": "female",
-    "anims": "bellshotwalk",
-    "name": "lattice-female-bellshotwalk"
-  },
-  {
-    "set": "lattice",
-    "body": "female",
-    "anims": "bellreloadwalk",
-    "name": "lattice-female-bellreloadwalk"
-  },
-  {
-    "set": "classic",
-    "body": "male",
-    "anims": "gunready,gunwalk,gunrun,hurt,spell,death,fallen,parry,warcry,breathe,thrust,chop,swing2h",
-    "layers": "chainbell,chainbell_gilded",
+    "anims": "crouch_idle,crouch_walk,death",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
     "begin": "published",
-    "name": "chainbell-male-held"
+    "name": "atherics-male-01"
   },
   {
     "set": "classic",
     "body": "male",
-    "anims": "idle,walk,hurt,spell,cast,quaff,whistle,hover,suncall,lashr,lashl,fell,quarry,reap,angle,death,fallen,horseidle,horsewalk,horsegallop,benchidle,benchdrive",
-    "layers": "sheath_chainbell,sheath_chainbell_gilded",
+    "anims": "fallen,hurt,idle",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
     "begin": "published",
-    "name": "chainbell-male-worn-a"
+    "name": "atherics-male-02"
   },
   {
     "set": "classic",
     "body": "male",
-    "anims": "run,crouch_idle,crouch_walk,jump,hang,shimmy,climb,mantle,vault,gunrun,pistolrun,bracerun,xbowrun,bowready,bowwalk,bowrun,castwalk,quaffwalk,suncallwalk,lashrwalk,lashlwalk",
-    "layers": "sheath_chainbell,sheath_chainbell_gilded",
+    "anims": "jump,run,spell",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
     "begin": "published",
-    "name": "chainbell-male-worn-b"
+    "name": "atherics-male-03"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "walk,attack_axe,breathe,chop",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-04"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "overhaft,overhaftwalk,parry,sidehaft",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-05"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "sidehaftwalk,swing2h,thrust,thrusthaft",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-06"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "thrusthaftwalk,warcry,angle,benchdrive,benchidle,bowready",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-07"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "bowrun,bowwalk,bracerun,cast,castwalk,climb,fell,gunrun",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-08"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "hang,horsegallop,horseidle,horsewalk,hover,lashl,lashlwalk,lashr",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-09"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "lashrwalk,mantle,over1h,over1hwalk,pistolrun,quaff,quaffwalk,quarry",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-10"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "reap,shimmy,side1h,side1hwalk,suncall,suncallwalk,thrust1h,thrust1hwalk",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-11"
+  },
+  {
+    "set": "classic",
+    "body": "male",
+    "anims": "vault,whistle,xbowrun",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-male-12"
   },
   {
     "set": "classic",
     "body": "female",
-    "anims": "gunready,gunwalk,gunrun,hurt,spell,death,fallen,parry,warcry,breathe,thrust,chop,swing2h",
-    "layers": "chainbell,chainbell_gilded",
+    "anims": "crouch_idle,crouch_walk,death",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
     "begin": "published",
-    "name": "chainbell-female-held"
+    "name": "atherics-female-01"
   },
   {
     "set": "classic",
     "body": "female",
-    "anims": "idle,walk,hurt,spell,cast,quaff,whistle,hover,suncall,lashr,lashl,fell,quarry,reap,angle,death,fallen,horseidle,horsewalk,horsegallop,benchidle,benchdrive",
-    "layers": "sheath_chainbell,sheath_chainbell_gilded",
+    "anims": "fallen,hurt,idle",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
     "begin": "published",
-    "name": "chainbell-female-worn-a"
+    "name": "atherics-female-02"
   },
   {
     "set": "classic",
     "body": "female",
-    "anims": "run,crouch_idle,crouch_walk,jump,hang,shimmy,climb,mantle,vault,gunrun,pistolrun,bracerun,xbowrun,bowready,bowwalk,bowrun,castwalk,quaffwalk,suncallwalk,lashrwalk,lashlwalk",
-    "layers": "sheath_chainbell,sheath_chainbell_gilded",
+    "anims": "jump,run,spell",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
     "begin": "published",
-    "name": "chainbell-female-worn-b"
+    "name": "atherics-female-03"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "walk,attack_axe,breathe,chop",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-04"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "overhaft,overhaftwalk,parry,sidehaft",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-05"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "sidehaftwalk,swing2h,thrust,thrusthaft",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-06"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "thrusthaftwalk,warcry,angle,benchdrive,benchidle,bowready",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-07"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "bowrun,bowwalk,bracerun,cast,castwalk,climb,fell,gunrun",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-08"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "hang,horsegallop,horseidle,horsewalk,hover,lashl,lashlwalk,lashr",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-09"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "lashrwalk,mantle,over1h,over1hwalk,pistolrun,quaff,quaffwalk,quarry",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-10"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "reap,shimmy,side1h,side1hwalk,suncall,suncallwalk,thrust1h,thrust1hwalk",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-11"
+  },
+  {
+    "set": "classic",
+    "body": "female",
+    "anims": "vault,whistle,xbowrun",
+    "layers": "flail_deadweight,axe_sexton,sheath_flail_deadweight",
+    "begin": "published",
+    "name": "atherics-female-12"
   }
 ]

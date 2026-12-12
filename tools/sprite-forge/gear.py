@@ -270,6 +270,8 @@ AXE_BUTTS = {
     'Orcish': [(0.4, -0.03), (1.3, -0.012), (1.35, 0.01), (1.0, 0.028)],
     'Daedric': [(0.05, -0.07), (0.7, -0.04), (1.3, -0.008), (1.15, 0.01), (1.0, 0.03)],
 }
+AXE_GRIP |= {name: AXE_GRIP[metal] for name, (_, metal, _) in metals.OWN.items()}   # an own look's, its metal's
+AXE_BUTTS |= {name: AXE_BUTTS[metal] for name, (_, metal, _) in metals.OWN.items()}
 
 
 def axe_shape():

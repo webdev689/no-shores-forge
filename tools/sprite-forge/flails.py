@@ -77,6 +77,7 @@ LOOK = {
     'Daedric': {'make': 'Daedric', 'set': {'link_sq': 6.0}},
 }
 METALS = tuple(LOOK)
+LOOK['Deadweight'] = {**LOOK['Orcish'], 'make': 'Deadweight'}   # an own look (metals.py `OWN`), orcish links
 
 # a make's materials, in the order its triangles name them: the fitted flail's two (its iron and its wood), then the
 # head, the ferrule and sleeves, the fittings in the metal's own colours, a grip's wrap and a glowing core. Rendered as
@@ -727,8 +728,56 @@ def _daedric(S):
         head, IRON
 
 
+def _barnacle(at, d, r, mat, sides=6):
+    """A barnacle on a face at `at`, its foot `r` round, rising along `d` to an open crown half as wide."""
+    u, w = _frame(np.asarray(d, float) / np.linalg.norm(d))
+    th = np.linspace(0.0, 2.0 * np.pi, sides, endpoint=False)
+    ring = lambda s, h: at + h * d + s * r * (np.outer(np.cos(th), u) + np.outer(np.sin(th), w))  # noqa: E731
+    return loft([ring(1.0, -0.2 * r), ring(0.55, 0.9 * r), ring(0.3, 0.55 * r)], mat)
+
+
+def _deadweight(S):
+    """Deadweight, an Atheric (content/gear/items.json): a sunken anchor's crown hung from the chain by its broken
+    shank, one arm curving up from it to a broad fluke pointed at its bill, the other snapped off short, barnacles
+    crusting both. Its chain and handle are orcish (`_orcish`), and the third person draws it in orcish green."""
+    R = S['ball_r']
+    handle, _, chain = _orcish(S)
+    shank = section('chamfer', 0.2 * R, 0.2 * R, 0.35)
+    crown = 0.6 * R   # the crown's height past the head's middle, away from the chain
+    head = [_neck(R, 0.012, HEAD, 'square'), loft([up(-R, shank), up(crown, shank, 1.15)], HEAD),
+            ((_orb(0.34 * R, _lumps(7, 0.08), nu=16, nv=8)[0] + (0.0, 0.0, crown),
+              _orb(0.34 * R, nu=16, nv=8)[1], HEAD))]
+    rc = 1.5 * R   # the arms bend back toward the chain about a centre by the crown, in the YZ plane: the chain's own
+
+    def arm(side, end, widths, thick):
+        a = np.radians(np.linspace(0.0, end, len(widths)))
+        pts = np.stack([np.zeros_like(a), side * rc * np.sin(a), crown - rc * (1.0 - np.cos(a))], axis=1)
+        return pts, sweep(pts, [w * R for w in widths], [t * R for t in thick], HEAD, n=4, across=(1.0, 0.0, 0.0))
+
+    # the whole arm: round from the crown, then its fluke's palm flaring wide across it and narrowing to the bill
+    whole, piece = arm(1.0, 100.0, [0.22, 0.22, 0.21, 0.2, 0.16, 0.12, 0.11, 0.1, 0.08, 0.0],
+                       [0.24, 0.23, 0.22, 0.21, 0.32, 0.6, 0.68, 0.6, 0.38, 0.0])
+    head.append(piece)
+    broken, piece = arm(-1.0, 38.0, [0.22, 0.22, 0.21, 0.19], [0.24, 0.23, 0.22, 0.2])
+    head.append(piece)
+    v, t = _orb(0.21 * R, _lumps(9, 0.25), nu=8, nv=5)
+    head.append((v + broken[-1], t, HEAD))   # the snapped end, rough
+    rng = np.random.default_rng(23)
+    for pts, k, n in ((whole, slice(1, 7), 9), (broken, slice(0, 4), 3)):
+        for _ in range(n):
+            i = rng.integers(k.start, k.stop)
+            t = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+            out = np.cross(t, (1.0, 0.0, 0.0))
+            out /= np.linalg.norm(out)
+            a = rng.uniform(0.0, 2.0 * np.pi)
+            d = math.cos(a) * out + math.sin(a) * np.array([1.0, 0.0, 0.0])
+            head.append(_barnacle(pts[i] + 0.2 * R * d, d, R * rng.uniform(0.09, 0.14), ACCENT))
+    return handle, head, chain
+
+
 MAKES = {'Iron': _iron, 'Steel': _steel, 'Silver': _silver, 'Elven': _elven, 'Dwarven': _dwarven, 'Mithril': _mithril,
-         'Adamantium': _adamantium, 'Ebony': _ebony, 'Orcish': _orcish, 'Daedric': _daedric}
+         'Adamantium': _adamantium, 'Ebony': _ebony, 'Orcish': _orcish, 'Daedric': _daedric,
+         'Deadweight': _deadweight}
 
 
 def _whole(pieces):

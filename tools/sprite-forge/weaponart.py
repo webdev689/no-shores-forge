@@ -34,6 +34,7 @@ import forge  # noqa: E402
 import gear  # noqa: E402
 import guns3p  # noqa: E402
 import materials  # noqa: E402
+import metals  # noqa: E402
 import shape  # noqa: E402
 import shields3p  # noqa: E402
 import stage  # noqa: E402
@@ -85,6 +86,8 @@ def looks():
         out[f'crossbow_{metal}'] = ('crossbow', metal)
     for gun in guns3p.HELD:
         out[gun] = ('gun', None)
+    for name, layer in metals.OWN_LAYERS.items():   # an Atheric's own look, drawn as a metal of its own
+        out[layer] = (metals.OWN[name][0], name)
     return out
 
 
@@ -172,9 +175,7 @@ def material_ids(obs, classify):
 def graded(work, ids, names, layer, dyed):
     """The work render graded as the figure's layer is (layers.py `render`, `set_graded`): its set's own grades over
     the body's, and a dyed layer's metal laid grey on the steel band for the page's ramp."""
-    # Its set is the last word of its name but a short sword's own (`sword_orcish_short`).
-    own = armour.SET_GRADE.get({name.lower(): name for name in armour.SETS}.get(
-        layer.removesuffix('_short').rsplit('_', 1)[-1]), {})
+    own = armour.SET_GRADE.get(layers.set_of(layer), {})
     kept = dict(forge.GRADE)
     forge.GRADE.update(own)
     try:
@@ -234,10 +235,9 @@ def check():
     every += [f'crossbow_{metal}' for metal in gear.CROSSBOW_METALS] + list(guns3p.HELD)
     every += [f'bow_{make}_{m.lower()}' for make in gear.BOW_KINDS for m in bows.METALS]
     every += [f'shield_{make}_{(m or "plain").lower()}' for make in shields3p.KINDS for m in shields3p.METALS]
-    every += [f'sword_{m.lower()}_short' for m in layers.SHORT_METALS]
+    every += [f'sword_{m.lower()}_short' for m in layers.SHORT_METALS] + list(metals.OWN_LAYERS.values())
     assert set(every) <= set(drawn), sorted(set(every) - set(drawn))
     assert set(daggers3p.METALS) == set(blunts3p.METALS) == set(bows.METALS), 'a dagger and a mace in every metal'
-    import metals
     trims = ('blade.Elven', 'haft.Ebony.black', 'edge.Ebony.trim', 'haft.Elven.dark')
     plain = ('steel.Elven.blade', 'edge.Daedric.glow', 'edge.Daedric.blade_glow', 'wood.Iron', 'blade')
     assert all(map(metals.is_trim, trims)) and not any(map(metals.is_trim, plain)), 'a hilt, never a blade or glow'

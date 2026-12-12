@@ -39,6 +39,12 @@ LOOK = {
                 'blade': (112, 104, 98), 'groove': (20, 18, 18), 'blade_rough': 0.35, 'blade_glow': (110, 14, 9),
                 'metallic': 0.7, 'rough': 0.25},
 }
+# an Atheric's own look (content/gear/items.json), its one weapon's alone: the weapon, the metal it is made over and
+# its colours past that metal's (The Sexton's haft wound in pale grave-cloth). Each is drawn as a metal of its own
+OWN = {'Deadweight': ('flail', 'Orcish', {}), 'Sexton': ('axe', 'Ebony', {'grip': (164, 154, 130)})}
+LOOK |= {name: {**LOOK[metal], **tone} for name, (_, metal, tone) in OWN.items()}
+# each own look's layer in hand (flail_deadweight)
+OWN_LAYERS = {name: f'{kind}_{name.lower()}' for name, (kind, _, _) in OWN.items()}
 
 
 def _linear(c):

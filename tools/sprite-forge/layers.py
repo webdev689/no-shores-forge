@@ -192,7 +192,8 @@ SWORD_LAYERS = tuple(f'sword_{metal.lower()}' for metal in bows.METALS)
 # each metal's short sword of the owner's (gear.py `OWNER_SWORD`), the one a Shortsword or a Wakazashi is held as
 SHORT_METALS = tuple(metal for metal in bows.METALS if owner_sword(metal, True))
 SHORT_LAYERS = tuple(f'sword_{metal.lower()}_short' for metal in SHORT_METALS)
-AXE_LAYERS = tuple(f'axe_{metal.lower()}' for metal in bows.METALS)
+AXE_METALS = bows.METALS + tuple(name for name, (kind, _, _) in metals.OWN.items() if kind == 'axe')   # and own looks
+AXE_LAYERS = tuple(f'axe_{metal.lower()}' for metal in AXE_METALS)
 # every layer held where a class weapon is, by that weapon: each metal's sword and axe, its dagger (daggers3p.py),
 # and its mace, flail and warhammer (blunts3p.py)
 HELD = {**dict.fromkeys(SWORD_LAYERS + SHORT_LAYERS, 'sword'), **dict.fromkeys(AXE_LAYERS, 'axe'),
@@ -665,8 +666,11 @@ def hang_over(fighter, name, drapes, under=None):
 
 def set_of(name):
     """The armour set or metal a layer is graded in, by its name (`<piece>_<set>`): a pair's left twin's (`_l`) and a
-    short sword's (`_short`) their metal's, as the right hand's."""
-    return {k.lower(): k for k in armour.SETS}.get(name.removesuffix('_l').removesuffix('_short').rsplit('_', 1)[-1])
+    short sword's (`_short`) their metal's, as the right hand's, and an own look's (metals.py `OWN`) the metal it is
+    made over."""
+    word = name.removesuffix('_l').removesuffix('_short').rsplit('_', 1)[-1]
+    own = {look.lower(): metal for look, (_, metal, _) in metals.OWN.items()}
+    return {k.lower(): k for k in armour.SETS}.get(word, own.get(word))
 
 
 def set_graded(ly, *args):
@@ -772,7 +776,8 @@ def build_layers(body, classify, want=None):
     out += [Layer(f'crossbow_{metal}', holder, obs, classify) for metal, obs in made.items()]
     for kind, build in (('sword', build_sword), ('axe', build_axe)):   # a body holding every metal's, each a layer
         holder = Bare(body, kind)
-        made = {f'{kind}_{metal.lower()}': build(holder.M, metal) for metal in bows.METALS}
+        made = {f'{kind}_{metal.lower()}': build(holder.M, metal)
+                for metal in (AXE_METALS if kind == 'axe' else bows.METALS)}
         if kind == 'sword':   # and each short sword of the owner's
             made |= {f'sword_{m.lower()}_short': build_sword(holder.M, m, short=True) for m in SHORT_METALS}
         holder.arm_held([ob for obs in made.values() for ob in obs])

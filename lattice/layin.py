@@ -5,8 +5,9 @@
 Each figure job's index (the jobs `--jobs` names, suit-* and arms-* by default: begun from the published index) is cut
 to the layers `--keep` names (`*lattice*` by default) and the jobs laid in by forge_publish.py figures; first person's
 Lattice frames go where the published frames of their kind lie; the kept layers are filed in the fitted lists under
-each move's current body (the mark most layers are filed under: a body drawn again moves every layer to its new mark),
-and their keys merged into the forge's. A release tag's tars are fetched into <work>/jobs first."""
+each move's current body (the mark most layers are filed under: a body drawn again moves every layer to its new mark;
+a move the lists do not know, under the mark of the job that drew its body), and their keys merged into the forge's.
+A release tag's tars are fetched into <work>/jobs first."""
 import argparse
 import fnmatch
 import glob
@@ -99,11 +100,16 @@ def first_person(folder):
     print(f'{laid} first-person frames laid in')
 
 
-def fitted(keep):
+def fitted(keep, folders):
     looks = json.load(open(LOOKS))
     for body in ('male', 'female'):
         path = os.path.join(SPRITE, 'fitted', f'{body}.json')
         lists = json.load(open(path))
+        for folder in folders:   # a move the lists do not know yet: under the body the job that drew it marked
+            theirs = os.path.join(folder, 'fitted', f'{body}.json')
+            for move, marks in (json.load(open(theirs)) if os.path.exists(theirs) else {}).items():
+                if move not in lists:
+                    lists[move] = {mark: [] for mark in marks}
         filed, unfiled = 0, set()
         for layer, moves in looks['bodies'][body]['layers'].items():
             if not keep(layer):
@@ -158,7 +164,7 @@ def main():
     for folder in jobs:
         if os.path.basename(folder) == 'firstperson':
             first_person(folder)
-    fitted(keep)
+    fitted(keep, figures)
     keys(figures, keep)
 
 

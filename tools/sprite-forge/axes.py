@@ -585,16 +585,16 @@ def _fittings(S):
     out = []
     h0, hr = S['haft_len'], S['haft_r'] * 1.12
     if S.get('langet'):
-        w = S.get('langet_w', 0.32) * hr
+        w, role = S.get('langet_w', 0.32) * hr, S.get('langet_role', HEAD)
         for y in (-1.0, 1.0):
             a, b = sorted((y * hr * 0.9, y * hr * 1.22))
-            out.append((*_box((-w, a, h0 - S['langet']), (w, b, h0 + 0.01)), 0))
+            out.append((*_box((-w, a, h0 - S['langet']), (w, b, h0 + 0.01)), role))
             n = int(round(S.get('rivets', 0.0)))
             for z in h0 - S['langet'] * (np.arange(n) + 0.6) / (n + 0.2):   # each a dome on the langet's face
                 v, t = _lathe(np.array([0.0, 0.0008, 0.0014, 0.0017]), 0.55 * w * np.array([1.0, 0.85, 0.5, 0.0]),
                               caps=(False, False))
                 v = np.stack([v[:, 0], y * (hr * 1.22 + v[:, 2]), z + v[:, 1]], axis=1)
-                out.append((v, t if y < 0 else t[:, ::-1], 0))
+                out.append((v, t if y < 0 else t[:, ::-1], role))
     if S.get('wrap'):   # two thongs wound opposite ways from the hand up, crossing in diamonds, a hair off the haft
         z = np.linspace(0.0, S['wrap'], 240)
         r = S['haft_r'] * (1.0 + 0.12 * z / max(h0, 1e-6)) + 0.0011
@@ -895,8 +895,36 @@ def _daedric(S):
     return out + _dressing(S, fpwarhammers._sheathed, role=GROOVE, collars=(0.03, 0.2, 0.4), studs=0.05)
 
 
+def _sexton(S):
+    """The Sexton, an Atheric (content/gear/items.json): a gravedigger's spade beaten into an axe, its blade a square
+    plate (`SEXTON`) on the spade's own round socket, flared where it meets the blade and capped, two rivets through
+    it; black iron straps down the haft from it (`langet_role`), and the haft wound in grave-cloth to the hand, its
+    sleeve and its binding wire black iron too."""
+    R, top = S['sock_r'], _top(S)
+    out = [_turned(S, [0.0, 0.06, 0.2, 0.8, 0.94, 1.0], R * np.array([0.78, 0.86, 0.8, 0.8, 0.95, 0.88]), GROOVE),
+           _turned(S, [1.0, 1.05, 1.1, 1.13], [R * 0.88, R * 0.7, R * 0.4, 0.0005], GROOVE)]
+    for side in (-1.0, 1.0):
+        out += [stud(np.array([0.0, side * 0.8 * R, S['haft_len'] + f * S['sock_len']]), [0.0, side, 0.0], 0.005,
+                     0.003, ACCENT) for f in (0.35, 0.65)]
+    return out + _dressing(S, fpwarhammers._wrapped, role=GROOVE, sleeve=0.05, turns=9.0)
+
+
+# The Sexton's blade, a spade's: a square plate out from the socket, its edge a shallow round to its middle, its
+# shoulders square by the haft, its flats black inside a worn bright edge (as ebony's are) and beaten uneven
+SEXTON = {'mul': {'bit_t': 1.1},
+          'set': {'b_edge': ((0.21, -0.092), (0.23, -0.083), (0.245, -0.064), (0.255, -0.04), (0.26, -0.016),
+                             (0.261, 0.0), (0.26, 0.016), (0.255, 0.04), (0.245, 0.064), (0.23, 0.083), (0.21, 0.092)),
+                  'b_back': ((0.21, -0.092), (0.14, -0.102), (0.07, -0.11), (0.04, -0.114), (0.026, -0.1),
+                             (0.02, -0.05), (0.02, 0.05), (0.026, 0.1), (0.04, 0.114), (0.07, 0.11),
+                             (0.14, 0.102), (0.21, 0.092)),
+                  'dressed': 1.0, 'b_res': 0.0, 'k_own': 1.0, 'patina': 1.0, 'bevel': 0.18, 'b_c': 0.0, 'k_c': 0.0,
+                  'ridge': 0.25, 'facet_jitter': 0.35, 'langet': 0.16, 'langet_w': 0.55, 'langet_role': GROOVE,
+                  'rivets': 2.0, 'b_scale': 1.18, 'b_tall': 1.2}}
+LOOK['Sexton'] = SEXTON   # an own look (metals.py `OWN`), not a metal of `METALS`
+
+
 MAKES = {'Silver': _silver, 'Elven': _elven, 'Dwarven': _dwarven, 'Mithril': _mithril, 'Adamantium': _adamantium,
-         'Ebony': _ebony, 'Orcish': _orcish, 'Daedric': _daedric}
+         'Ebony': _ebony, 'Orcish': _orcish, 'Daedric': _daedric, 'Sexton': _sexton}
 
 
 def wood(name, dark, light, scale=(110.0, 110.0, 5.0), detail=2.0, distortion=0.8, edges=(0.3, 0.7)):
